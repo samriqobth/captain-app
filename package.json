@@ -6,6 +6,7 @@
     "description": "Order management, geolocation tracking and navigation for Fleetbase drivers.",
     "private": true,
     "scripts": {
+        "eas-build-pre-install": "node scripts/prepare-eas.cjs",
         "android": "react-native run-android",
         "ios": "react-native run-ios",
         "postinstall": "node scripts/patch-react-native-packages.js && node scripts/link-brand.js",
