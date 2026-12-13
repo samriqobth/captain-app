@@ -250,7 +250,7 @@ export function OptimisePreviewScreen({ manifestId, choose, onDone }: OptimisePr
     /* -- Use it ---------------------------------------------------------------------------------- */
 
     const using = useRef(false);
-    const use = useCallback(async () => {
+    const applyRoute = useCallback(async () => {
         if (!proposal || using.current) return;
         using.current = true;
         setNotice(null);
@@ -784,12 +784,12 @@ export function OptimisePreviewScreen({ manifestId, choose, onDone }: OptimisePr
                                   <Button onPress={() => start({ aim: 'windows' })} testID="optimise-meet-windows">
                                       {t('optimiseFlow.late.meetEvery')}
                                   </Button>
-                                  <Button variant="secondary" onPress={() => void use()} loading={isSaving} testID="optimise-use-anyway">
+                                  <Button variant="secondary" onPress={() => void applyRoute()} loading={isSaving} testID="optimise-use-anyway">
                                       {savesTime ? t('optimiseFlow.late.useAnywaySaves', { count: Math.round((shorterS as number) / 60) }) : t('optimiseFlow.late.useAnyway')}
                                   </Button>
                               </YStack>
                           )
-                        : pair({ label: t('routeOptimise.keepMine'), onPress: close, testID: 'optimise-discard' }, { label: t('routeOptimise.useThisRoute'), onPress: () => void use(), loading: isSaving, testID: 'optimise-apply' })}
+                        : pair({ label: t('routeOptimise.keepMine'), onPress: close, testID: 'optimise-discard' }, { label: t('routeOptimise.useThisRoute'), onPress: () => void applyRoute(), loading: isSaving, testID: 'optimise-apply' })}
             </>
         );
     }

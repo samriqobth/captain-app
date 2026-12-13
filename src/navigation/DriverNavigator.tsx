@@ -1,31 +1,12 @@
-import { createStaticNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { StyleSheet, Platform } from 'react-native';
-import { BlurView } from '@react-native-community/blur';
-import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
-import {
-    faHome,
-    faGaugeHigh,
-    faComments,
-    faWalkieTalkie,
-    faClipboardList,
-    faClipboard,
-    faChartLine,
-    faUser,
-    faTriangleExclamation,
-    faFlag,
-    faTimes,
-} from '@fortawesome/free-solid-svg-icons';
-import { useTheme, Text, View, XStack, Image } from 'tamagui';
-import { get, config, toArray } from '../utils';
+import { faTimes } from '@fortawesome/free-solid-svg-icons';
+import { Text, XStack } from 'tamagui';
+import { config, toArray } from '../utils';
 import { navigatorConfig } from '../utils/navigator-config';
 import { getTheme } from '../utils/theme';
-import { configCase } from '../utils/format';
 import { format } from 'date-fns';
 import { PortalHost } from '@gorhom/portal';
-import { useIsNotAuthenticated, useIsAuthenticated } from '../contexts/AuthContext';
-import { useTempStore } from '../contexts/TempStoreContext';
 import DriverDashboardScreen from '../screens/DriverDashboardScreen';
 import DriverOrderManagementScreen from '../screens/DriverOrderManagementScreen';
 import OrderScreen from '../screens/OrderScreen';
@@ -44,39 +25,11 @@ import ChatParticipantsScreen from '../screens/ChatParticipantsScreen';
 import CreateChatChannelScreen from '../screens/CreateChatChannelScreen';
 import DriverProfileScreen from '../screens/DriverProfileScreen';
 import DriverAccountScreen from '../screens/DriverAccountScreen';
-import { useOrderManager } from '../contexts/OrderManagerContext';
-import { useChat } from '../contexts/ChatContext';
-import useAppTheme from '../hooks/use-app-theme';
 import DriverLayout from '../layouts/DriverLayout';
-import DriverOnlineToggle from '../components/DriverOnlineToggle';
+import { DriverNavigatorOptions, ReportDateHeader } from './DriverNavigatorOptions';
 import BackButton from '../components/BackButton';
 import HeaderButton from '../components/HeaderButton';
 import Badge from '../components/Badge';
-import DeviceInfo from 'react-native-device-info';
-
-const isAndroid = Platform.OS === 'android';
-const importedIconsMap = {
-    faHome,
-    faGaugeHigh,
-    faComments,
-    faWalkieTalkie,
-    faClipboardList,
-    faClipboard,
-    faChartLine,
-    faUser,
-    faTriangleExclamation,
-    faFlag,
-};
-
-function getTabConfig(name, key, defaultValue = null) {
-    const tabs = navigatorConfig('tabs');
-    const tab = tabs.find(({ name: tabName }) => name === tabName);
-    if (tab) {
-        return get(tab, key, defaultValue);
-    }
-
-    return defaultValue;
-}
 
 function createTabScreens() {
     const tabs = toArray(navigatorConfig('driverNavigator.tabs', 'DriverDashboardTab,DriverTaskTab,DriverReportTab,DriverChatTab,DriverAccountTab'));
@@ -89,18 +42,7 @@ function createTabScreens() {
         },
         DriverTaskTab: {
             screen: DriverTaskTab,
-            options: () => {
-                const { allActiveOrders } = useOrderManager();
-
-                return {
-                    tabBarLabel: config('DRIVER_ORDER_TAB_LABEL', 'Orders'),
-                    tabBarBadge: allActiveOrders.length,
-                    tabBarBadgeStyle: {
-                        marginRight: -5,
-                        opacity: allActiveOrders.length ? 1 : 0.5,
-                    },
-                };
-            },
+            options: { tabBarLabel: config('DRIVER_ORDER_TAB_LABEL', 'Orders') },
         },
         DriverReportTab: {
             screen: DriverReportTab,
@@ -112,18 +54,7 @@ function createTabScreens() {
         },
         DriverChatTab: {
             screen: DriverChatTab,
-            options: () => {
-                const { unreadCount } = useChat();
-
-                return {
-                    tabBarLabel: config('DRIVER_CHAT_TAB_LABEL', 'Chat'),
-                    tabBarBadge: unreadCount,
-                    tabBarBadgeStyle: {
-                        marginRight: -5,
-                        opacity: unreadCount ? 1 : 0.5,
-                    },
-                };
-            },
+            options: { tabBarLabel: config('DRIVER_CHAT_TAB_LABEL', 'Chat') },
         },
         DriverAccountTab: {
             screen: DriverAccountTab,
@@ -146,63 +77,12 @@ function createTabScreens() {
     return screenTabs;
 }
 
-function getDefaultTabIcon(routeName) {
-    // Check if able to load from config/env setting first
-    const routeIconConfig = config(`${configCase(routeName)}_ICON`);
-    if (routeIconConfig && importedIconsMap[routeIconConfig]) {
-        return importedIconsMap[routeIconConfig];
-    }
-
-    let icon;
-    switch (routeName) {
-        case 'DriverDashboardTab':
-            icon = faGaugeHigh;
-            break;
-        case 'DriverTaskTab':
-            icon = faClipboardList;
-            break;
-        case 'DriverReportTab':
-            icon = faFlag;
-            break;
-        case 'DriverChatTab':
-            icon = faWalkieTalkie;
-            break;
-        case 'DriverAccountTab':
-            icon = faUser;
-            break;
-    }
-
-    return icon;
-}
-
-function getDriverNavigatorHeaderOptions({ route, navigation }) {
-    const theme = useTheme();
-
-    return {
-        headerTitle: '',
-        headerLeft: (props) => (
-            <Text color='$textPrimary' fontSize={20} fontWeight='bold'>
-                Navigator
-            </Text>
-        ),
-        headerRight: (props) => <DriverOnlineToggle {...props} />,
-        headerStyle: {
-            backgroundColor: theme.background.val,
-            headerTintColor: theme.borderColor.val,
-            elevation: 0,
-            shadowOpacity: 0,
-            borderBottomWidth: 0,
-        },
-        headerShadowVisible: false,
-    };
-}
-
 const DriverDashboardTab = createNativeStackNavigator({
     initialRouteName: 'DriverDashboard',
     screens: {
         DriverDashboard: {
             screen: DriverDashboardScreen,
-            options: ({ route, navigation }) => {
+            options: () => {
                 return {
                     headerShown: false,
                 };
@@ -216,7 +96,7 @@ const DriverTaskTab = createNativeStackNavigator({
     screens: {
         DriverOrderManagement: {
             screen: DriverOrderManagementScreen,
-            options: ({ route, navigation }) => {
+            options: () => {
                 return {
                     headerShown: false,
                 };
@@ -224,7 +104,7 @@ const DriverTaskTab = createNativeStackNavigator({
         },
         Order: {
             screen: OrderScreen,
-            options: ({ route, navigation }) => {
+            options: () => {
                 return {
                     headerShown: false,
                 };
@@ -237,12 +117,12 @@ const DriverTaskTab = createNativeStackNavigator({
                 return {
                     presentation: 'modal',
                     headerTitle: '',
-                    headerLeft: (props) => (
+                    headerLeft: () => (
                         <Text color='$textPrimary' fontSize={20} fontWeight='bold' numberOfLines={1}>
                             {order.id}
                         </Text>
                     ),
-                    headerRight: (props) => <HeaderButton icon={faTimes} onPress={() => navigation.goBack()} />,
+                    headerRight: () => <HeaderButton icon={faTimes} onPress={() => navigation.goBack()} />,
                     headerStyle: {
                         backgroundColor: getTheme('background'),
                         headerTintColor: getTheme('borderColor'),
@@ -259,12 +139,12 @@ const DriverTaskTab = createNativeStackNavigator({
                 return {
                     headerTitle: '',
                     headerShown: true,
-                    headerLeft: (props) => (
+                    headerLeft: () => (
                         <Text color='$textPrimary' fontSize={20} fontWeight='bold' numberOfLines={1}>
                             {entity.name ?? entity.tracking_number.tracking_number}
                         </Text>
                     ),
-                    headerRight: (props) => (
+                    headerRight: () => (
                         <XStack alignItems='center' space='$2'>
                             <Badge status={entity.tracking_number.status_code.toLowerCase()} />
                             <HeaderButton icon={faTimes} onPress={() => navigation.goBack()} />
@@ -280,7 +160,7 @@ const DriverTaskTab = createNativeStackNavigator({
         },
         ProofOfDelivery: {
             screen: ProofOfDeliveryScreen,
-            options: ({ route, navigation }) => {
+            options: () => {
                 return {
                     headerShown: false,
                 };
@@ -294,7 +174,7 @@ const DriverReportTab = createNativeStackNavigator({
     screens: {
         DriverReport: {
             screen: DriverReportScreen,
-            options: ({ route, navigation }) => {
+            options: () => {
                 return {
                     headerShown: false,
                 };
@@ -302,16 +182,16 @@ const DriverReportTab = createNativeStackNavigator({
         },
         CreateFuelReport: {
             screen: CreateFuelReportScreen,
-            options: ({ route, navigation }) => {
+            options: ({ navigation }) => {
                 return {
                     presentation: 'modal',
                     headerTitle: '',
-                    headerLeft: (props) => (
+                    headerLeft: () => (
                         <Text color='$textPrimary' fontSize={20} fontWeight='bold'>
                             Create a new Fuel Report
                         </Text>
                     ),
-                    headerRight: (props) => <HeaderButton icon={faTimes} onPress={() => navigation.goBack()} />,
+                    headerRight: () => <HeaderButton icon={faTimes} onPress={() => navigation.goBack()} />,
                     headerStyle: {
                         backgroundColor: getTheme('background'),
                         headerTintColor: getTheme('borderColor'),
@@ -328,12 +208,12 @@ const DriverReportTab = createNativeStackNavigator({
                 return {
                     presentation: 'modal',
                     headerTitle: '',
-                    headerLeft: (props) => (
+                    headerLeft: () => (
                         <Text color='$textPrimary' fontSize={18} fontWeight='bold' numberOfLines={1}>
                             Edit Fuel Report from {format(new Date(fuelReport.created_at), 'MMM dd, yyyy HH:mm')}
                         </Text>
                     ),
-                    headerRight: (props) => <HeaderButton icon={faTimes} onPress={() => navigation.goBack()} />,
+                    headerRight: () => <HeaderButton icon={faTimes} onPress={() => navigation.goBack()} />,
                     headerStyle: {
                         backgroundColor: getTheme('background'),
                         headerTintColor: getTheme('borderColor'),
@@ -343,20 +223,12 @@ const DriverReportTab = createNativeStackNavigator({
         },
         FuelReport: {
             screen: FuelReportScreen,
-            options: ({ route, navigation }) => {
-                const {
-                    store: { fuelReport },
-                } = useTempStore();
-
+            options: () => {
                 return {
                     presentation: 'modal',
                     headerTitle: '',
-                    headerLeft: (props) => (
-                        <Text color='$textPrimary' fontSize={18} fontWeight='bold' numberOfLines={1}>
-                            {format(new Date(fuelReport.created_at), 'MMM dd, yyyy HH:mm')}
-                        </Text>
-                    ),
-                    headerRight: (props) => <PortalHost name='FuelReportScreenHeaderRightPortal' />,
+                    headerLeft: () => <ReportDateHeader resource='fuelReport' />,
+                    headerRight: () => <PortalHost name='FuelReportScreenHeaderRightPortal' />,
                     headerStyle: {
                         backgroundColor: getTheme('background'),
                         headerTintColor: getTheme('borderColor'),
@@ -366,16 +238,16 @@ const DriverReportTab = createNativeStackNavigator({
         },
         CreateIssue: {
             screen: CreateIssueScreen,
-            options: ({ route, navigation }) => {
+            options: ({ navigation }) => {
                 return {
                     presentation: 'modal',
                     headerTitle: '',
-                    headerLeft: (props) => (
+                    headerLeft: () => (
                         <Text color='$textPrimary' fontSize={20} fontWeight='bold'>
                             Create a new Issue
                         </Text>
                     ),
-                    headerRight: (props) => <HeaderButton icon={faTimes} onPress={() => navigation.goBack()} />,
+                    headerRight: () => <HeaderButton icon={faTimes} onPress={() => navigation.goBack()} />,
                     headerStyle: {
                         backgroundColor: getTheme('background'),
                         headerTintColor: getTheme('borderColor'),
@@ -392,12 +264,12 @@ const DriverReportTab = createNativeStackNavigator({
                 return {
                     presentation: 'modal',
                     headerTitle: '',
-                    headerLeft: (props) => (
+                    headerLeft: () => (
                         <Text color='$textPrimary' fontSize={18} fontWeight='bold' numberOfLines={1}>
                             Edit Issue from {format(new Date(issue.created_at), 'MMM dd, yyyy HH:mm')}
                         </Text>
                     ),
-                    headerRight: (props) => <HeaderButton icon={faTimes} onPress={() => navigation.goBack()} />,
+                    headerRight: () => <HeaderButton icon={faTimes} onPress={() => navigation.goBack()} />,
                     headerStyle: {
                         backgroundColor: getTheme('background'),
                         headerTintColor: getTheme('borderColor'),
@@ -407,20 +279,12 @@ const DriverReportTab = createNativeStackNavigator({
         },
         Issue: {
             screen: IssueScreen,
-            options: ({ route, navigation }) => {
-                const {
-                    store: { issue },
-                } = useTempStore();
-
+            options: () => {
                 return {
                     presentation: 'modal',
                     headerTitle: '',
-                    headerLeft: (props) => (
-                        <Text color='$textPrimary' fontSize={18} fontWeight='bold' numberOfLines={1}>
-                            {format(new Date(issue.created_at), 'MMM dd, yyyy HH:mm')}
-                        </Text>
-                    ),
-                    headerRight: (props) => <PortalHost name='IssueScreenHeaderRightPortal' />,
+                    headerLeft: () => <ReportDateHeader resource='issue' />,
+                    headerRight: () => <PortalHost name='IssueScreenHeaderRightPortal' />,
                     headerStyle: {
                         backgroundColor: getTheme('background'),
                         headerTintColor: getTheme('borderColor'),
@@ -436,7 +300,7 @@ const DriverChatTab = createNativeStackNavigator({
     screens: {
         ChatHome: {
             screen: ChatHomeScreen,
-            options: ({ route, navigation }) => {
+            options: () => {
                 return {
                     headerShown: false,
                 };
@@ -444,7 +308,7 @@ const DriverChatTab = createNativeStackNavigator({
         },
         ChatChannel: {
             screen: ChatChannelScreen,
-            options: ({ route, navigation }) => {
+            options: () => {
                 return {
                     headerShown: false,
                 };
@@ -452,7 +316,7 @@ const DriverChatTab = createNativeStackNavigator({
         },
         ChatParticipants: {
             screen: ChatParticipantsScreen,
-            options: ({ route, navigation }) => {
+            options: () => {
                 return {
                     headerShown: false,
                     presentation: 'modal',
@@ -461,7 +325,7 @@ const DriverChatTab = createNativeStackNavigator({
         },
         CreateChatChannel: {
             screen: CreateChatChannelScreen,
-            options: ({ route, navigation }) => {
+            options: () => {
                 return {
                     headerShown: false,
                     presentation: 'modal',
@@ -476,7 +340,7 @@ const DriverAccountTab = createNativeStackNavigator({
     screens: {
         DriverProfile: {
             screen: DriverProfileScreen,
-            options: ({ route, navigation }) => {
+            options: () => {
                 return {
                     headerShown: false,
                 };
@@ -484,7 +348,7 @@ const DriverAccountTab = createNativeStackNavigator({
         },
         DriverAccount: {
             screen: DriverAccountScreen,
-            options: ({ route, navigation }) => {
+            options: ({ navigation }) => {
                 return {
                     title: '',
                     headerTransparent: true,
@@ -500,88 +364,7 @@ const DriverAccountTab = createNativeStackNavigator({
 
 const DriverNavigator = createBottomTabNavigator({
     layout: DriverLayout,
-    screenOptions: ({ route, navigation }) => {
-        const theme = useTheme();
-        const { isDarkMode } = useAppTheme();
-        const focusedColor = theme.primary.val;
-        const blurredColor = theme.tabIconBlur.val;
-
-        return {
-            headerTitle: '',
-            headerLeft: (props) => (
-                <View pl='$3'>
-                    <XStack alignItems='center'>
-                        <Image source={require('../../assets/navigator-icon-transparent.png')} style={{ width: 18, height: 18, marginRight: 5 }} />
-                        <Text color='$textPrimary' fontSize={20} fontWeight='bold'>
-                            Navigator
-                        </Text>
-                    </XStack>
-                    <Text color='$textSecondary' fontSize={8} ml={25}>
-                        v{DeviceInfo.getVersion()} #{DeviceInfo.getBuildNumber()}
-                    </Text>
-                </View>
-            ),
-            headerRight: (props) => (
-                <View pr='$3'>
-                    <DriverOnlineToggle {...props} />
-                </View>
-            ),
-            headerStyle: {
-                backgroundColor: isDarkMode ? theme.background.val : theme.background.val,
-                elevation: 0,
-                shadowOpacity: 0,
-                borderBottomWidth: 0,
-                borderColor: isDarkMode ? 'transparent' : theme['$gray-300'].val,
-            },
-            headerShadowVisible: false,
-            tabBarBackground: () => {
-                if (isAndroid) {
-                    return (
-                        <View
-                            style={[
-                                StyleSheet.absoluteFill,
-                                {
-                                    width: '100%',
-                                    height: '100%',
-                                    backgroundColor: isDarkMode ? theme.background.val : theme['$gray-100'].val,
-                                    borderColor: theme.borderColor.val,
-                                    borderTopWidth: 1,
-                                    borderWidth: 0,
-                                },
-                            ]}
-                        />
-                    );
-                }
-                return (
-                    <View style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
-                        <BlurView tint={isDarkMode ? 'dark' : 'light'} intensity={100} style={StyleSheet.absoluteFill} />
-                    </View>
-                );
-            },
-            tabBarInactiveTintColor: blurredColor,
-            tabBarActiveTintColor: theme.primary.val,
-            tabBarStyle: {
-                backgroundColor: theme.background.val,
-                borderTopWidth: isAndroid ? 0 : 1,
-                borderTopColor: isDarkMode ? theme['$gray-800'].val : theme['$gray-600'].val,
-                position: 'relative',
-                elevation: 0,
-            },
-            tabBarIcon: ({ focused }) => {
-                const icon = getDefaultTabIcon(route.name);
-
-                return <FontAwesomeIcon icon={icon} size={isAndroid ? 18 : 20} color={focused ? focusedColor : blurredColor} />;
-            },
-            tabBarLabelStyle: ({ focused }) => {
-                return {
-                    marginTop: isAndroid ? 4 : 15,
-                    fontSize: isAndroid ? 13 : 15,
-                    fontWeight: focued ? 600 : 300,
-                };
-            },
-        };
-    },
     screens: createTabScreens(),
-});
+}).with(DriverNavigatorOptions);
 
 export default DriverNavigator;
