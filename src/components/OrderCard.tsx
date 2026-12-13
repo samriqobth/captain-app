@@ -1,6 +1,6 @@
-import React, { FC, useEffect, useState, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { Pressable } from 'react-native';
-import { YStack, XStack, Text, styled, useTheme } from 'tamagui';
+import { YStack, XStack, Text, useTheme } from 'tamagui';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faBox } from '@fortawesome/free-solid-svg-icons';
 import { formatDuration, titleize } from '../utils/format';

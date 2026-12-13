@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { YStack } from 'tamagui';
 import { DriverTabs, type Features } from './DriverTabs';
 import type { TabBadges } from './TabBar';
-import { DutySheet, OfflineBar, useDuty, useSync } from '../shell';
+import { DutySheet, OfflineBar, useDuty } from '../shell';
 import { useOfflineBarShown } from '../shell/OfflineBar';
 import { OrgSheet } from '../shell/OrgSheet';
 import { space } from '../theme/tokens';

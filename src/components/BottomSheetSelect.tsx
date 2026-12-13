@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback, useImperativeHandle, forwardRef } from 'react';
-import { FlatList, TextInput, Keyboard } from 'react-native';
+import React, { useState, useMemo, useRef, useCallback, useImperativeHandle, forwardRef } from 'react';
+import { Keyboard } from 'react-native';
 import BottomSheet, { BottomSheetView, BottomSheetFlatList, BottomSheetTextInput } from '@gorhom/bottom-sheet';
-import { useTheme, View, Text, Button, XStack, YStack, Input } from 'tamagui';
+import { useTheme, Text, Button, YStack } from 'tamagui';
 import { Portal } from '@gorhom/portal';
 import { titleize as titleizeString } from 'inflected';
 import useAppTheme from '../hooks/use-app-theme';

@@ -10,7 +10,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Spinner, XStack, YStack } from 'tamagui';
-import { Body, Caption, Display, Secondary } from '../ui/Text';
+import { Body, Caption, Secondary } from '../ui/Text';
 import { Field } from '../ui/Field';
 import { Banner } from '../ui/Banner';
 import { space } from '../theme/tokens';

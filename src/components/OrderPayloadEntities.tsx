@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Pressable, FlatList } from 'react-native';
-import { YStack, XStack, Text, Avatar, Separator, Button, useTheme } from 'tamagui';
+import { YStack, XStack, Text, Separator, useTheme } from 'tamagui';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faPhone, faEnvelope, faMessage } from '@fortawesome/free-solid-svg-icons';
 import { SimpleGrid } from 'react-native-super-grid';

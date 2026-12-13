@@ -1,10 +1,10 @@
-import { useRef, useEffect, useCallback, useState, useMemo, memo } from 'react';
+import { useRef, useEffect, useCallback, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { FlatList, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform, Alert } from 'react-native';
-import { Text, Input, YStack, XStack, Button, Avatar, Separator, Spinner, useTheme } from 'tamagui';
+import { Text, Input, YStack, XStack, Button, Separator, Spinner, useTheme } from 'tamagui';
 import { PortalHost } from '@gorhom/portal';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
-import { faPlus, faTimes, faCheck, faChevronLeft, faSave } from '@fortawesome/free-solid-svg-icons';
+import { faTimes, faCheck, faChevronLeft, faSave } from '@fortawesome/free-solid-svg-icons';
 import { last, abbreviateName, later } from '../utils';
 import { formatWhatsAppTimestamp } from '../utils/format';
 import { toast } from '../utils/toast';

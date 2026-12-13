@@ -1,8 +1,8 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Alert } from 'react-native';
-import { Text, YStack, XStack, Button, Spinner, Separator, useTheme } from 'tamagui';
+import { Text, YStack, XStack, Separator, useTheme } from 'tamagui';
 import { Place } from '@fleetbase/sdk';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faTimes, faPenToSquare, faTrash } from '@fortawesome/free-solid-svg-icons';

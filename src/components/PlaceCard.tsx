@@ -1,6 +1,6 @@
 import { Pressable } from 'react-native';
-import { Text, YStack, XStack, Separator, useTheme } from 'tamagui';
-import { formattedAddressFromPlace, formatAddressSecondaryIdentifier, restoreFleetbasePlace } from '../utils/location';
+import { Text, YStack, XStack, useTheme } from 'tamagui';
+import { formattedAddressFromPlace, restoreFleetbasePlace } from '../utils/location';
 import PlaceMapView from './PlaceMapView';
 import useFleetbase from '../hooks/use-fleetbase';
 

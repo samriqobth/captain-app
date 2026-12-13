@@ -40,7 +40,7 @@ import { Linking, useWindowDimensions } from 'react-native';
 import BottomSheet, { BottomSheetScrollView } from '@gorhom/bottom-sheet';
 import { XStack, YStack, useTheme } from 'tamagui';
 import { Body, Micro, Secondary } from '../ui/Text';
-import { Banner, Skeleton } from '../ui/Banner';
+import { Banner } from '../ui/Banner';
 import { FailureState } from '../ui/FailureState';
 import { space } from '../theme/tokens';
 import { useTranslation } from '../i18n/useTranslation';
@@ -48,37 +48,8 @@ import { useSettings, useResolvedScheme } from '../settings';
 import { useDuty, useSync, useDeviceLocation } from '../shell';
 import { useShell } from '../navigation/shellContext';
 import { useTabBarSpace } from '../navigation/TabBar';
-import { BigButton, CARD_RADIUS } from '../onboarding/AuthScaffold';
-import {
-    useActiveOrders,
-    useAllOrders,
-    useWeekSummary,
-    cashOnDeliveryOf,
-    customerContactOf,
-    deliveryInstructionsOf,
-    isOrderFinished,
-    isOrderAbandoned,
-    trackingNumberOf,
-    useOrdersOnDay,
-    useOrderQuery,
-    useOrderNotices,
-    useManifests,
-    useManifest,
-    useTracker,
-    useDriver,
-    useInspectionForms,
-    useInspectionHistory,
-    usePendingInspections,
-    useChatUnreadTotal,
-    orderStore,
-    chooseEta,
-    decodePolyline,
-    haversineM,
-    payloadOf,
-    vehicleOf,
-    vehicleDescription,
-    type ChosenEta,
-} from '../data';
+import { BigButton } from '../onboarding/AuthScaffold';
+import { useActiveOrders, useAllOrders, useWeekSummary, cashOnDeliveryOf, customerContactOf, deliveryInstructionsOf, isOrderFinished, isOrderAbandoned, trackingNumberOf, useOrdersOnDay, useOrderQuery, useOrderNotices, useManifests, useManifest, useTracker, useDriver, useInspectionForms, useInspectionHistory, usePendingInspections, useChatUnreadTotal, chooseEta, decodePolyline, haversineM, payloadOf, vehicleOf, vehicleDescription, type ChosenEta } from '../data';
 import { dayKey } from '../data/orderStore';
 import { useVehiclePapers, paperStanding } from '../data/useVehicleRecords';
 import { inSentence, paperDay, paperName } from './vehicle/words';

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable } from 'react-native';
-import { Avatar, XStack, YStack, Text, useTheme } from 'tamagui';
+import { Avatar, XStack, YStack, Text } from 'tamagui';
 import useAppTheme from '../hooks/use-app-theme';
 
 export const ChatParticipants = ({ participants = [], size = 30, onPress }) => {

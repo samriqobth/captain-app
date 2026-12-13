@@ -3,7 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Boot, LocationPermission, InstanceLink } from './stacks/CoreStack';
 import AuthStack from './stacks/AuthStack';
 import DriverNavigator from './DriverNavigator';
-import { useIsNotAuthenticated, useIsAuthenticated } from '../contexts/AuthContext';
+import { useIsAuthenticated } from '../contexts/AuthContext';
 import AppLayout from '../layouts/AppLayout';
 
 const RootStack = createNativeStackNavigator({

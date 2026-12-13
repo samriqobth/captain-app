@@ -41,29 +41,7 @@ import { PhotoReview } from './camera/PhotoCamera';
 import { readCount } from './fuel/receipt';
 import type { FuelScan } from './fuel/session';
 import { VehicleSheet } from './fuel/VehicleSheet';
-import {
-    CardButton,
-    FUEL_TYPES,
-    FromReceipt,
-    FuelIcon,
-    FuelMessage,
-    FuelSheet,
-    ReceiptThumb,
-    RoundBack,
-    StateButton,
-    currencyMark,
-    filledAt,
-    fuelTypeKey,
-    fuelTypeLabel,
-    majorOf,
-    money,
-    odometerText,
-    unitPrice,
-    unitsFor,
-    vehicleLabel,
-    volumeText,
-    whenText,
-} from './fuel/parts';
+import { CardButton, FUEL_TYPES, FromReceipt, FuelIcon, FuelMessage, FuelSheet, ReceiptThumb, RoundBack, StateButton, currencyMark, filledAt, fuelTypeKey, majorOf, money, odometerText, unitPrice, unitsFor, vehicleLabel, volumeText, whenText } from './fuel/parts';
 import { useTopInset } from '../navigation/useTopInset';
 
 type T = (key: string, options?: Record<string, unknown>) => string;

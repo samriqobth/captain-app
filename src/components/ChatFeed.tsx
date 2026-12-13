@@ -1,6 +1,6 @@
 import { useImperativeHandle, useRef, forwardRef } from 'react';
 import { FlatList } from 'react-native';
-import { YStack, Text } from 'tamagui';
+import { YStack } from 'tamagui';
 import { useAuth } from '../contexts/AuthContext';
 import ChatMessage from './ChatMessage';
 import ChatLog from './ChatLog';

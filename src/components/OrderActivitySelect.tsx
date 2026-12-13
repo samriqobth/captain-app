@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useRef, useMemo, forwardRef, useImperativeHandle } from 'react';
-import { Animated, SafeAreaView, Pressable, FlatList, LayoutAnimation, UIManager, Platform } from 'react-native';
-import { Button, Text, YStack, XStack, Separator, useTheme } from 'tamagui';
+import React, { useRef, useMemo, forwardRef, useImperativeHandle } from 'react';
+import { Pressable } from 'react-native';
+import { Text, YStack, XStack, useTheme } from 'tamagui';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faLightbulb, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { toast, ToastPosition } from '@backpackapp-io/react-native-toast';

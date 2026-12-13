@@ -1,7 +1,7 @@
 import { useRef, useEffect, useCallback, useState, useMemo } from 'react';
-import { useNavigation, useFocusEffect } from '@react-navigation/native';
-import { FlatList, RefreshControl, Pressable, Alert } from 'react-native';
-import { Text, YStack, XStack, Button, Avatar, Separator, useTheme } from 'tamagui';
+import { useNavigation } from '@react-navigation/native';
+import { FlatList, Pressable, Alert } from 'react-native';
+import { Text, YStack, XStack, Button, Separator, useTheme } from 'tamagui';
 import { PortalHost } from '@gorhom/portal';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faPlus, faTrash, faChevronLeft } from '@fortawesome/free-solid-svg-icons';

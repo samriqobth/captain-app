@@ -1,9 +1,9 @@
-import React, { FC, useEffect, useState, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { Pressable } from 'react-native';
-import { YStack, XStack, Text, styled, useTheme } from 'tamagui';
+import { YStack, XStack, Text, useTheme } from 'tamagui';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faBox, faLocationDot } from '@fortawesome/free-solid-svg-icons';
-import { formatDuration, titleize, formatWhatsAppTimestamp } from '../utils/format';
+import { formatWhatsAppTimestamp } from '../utils/format';
 import { Place } from '@fleetbase/sdk';
 import { format as formatDate } from 'date-fns';
 import useFleetbase from '../hooks/use-fleetbase';

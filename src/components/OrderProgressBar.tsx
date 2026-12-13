@@ -1,6 +1,6 @@
 import React, { FC } from 'react';
-import { StyleSheet, View, Platform } from 'react-native';
-import { XStack, YStack, styled, useTheme } from 'tamagui';
+import { Platform } from 'react-native';
+import { XStack, YStack, useTheme } from 'tamagui';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faTruck } from '@fortawesome/free-solid-svg-icons';
 import useAppTheme from '../hooks/use-app-theme';

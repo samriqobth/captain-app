@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { Pressable, FlatList, Alert } from 'react-native';
-import { YStack, XStack, Text, Button, useTheme } from 'tamagui';
+import { Pressable, Alert } from 'react-native';
+import { YStack, Text, Button, useTheme } from 'tamagui';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faFile, faDownload, faEye } from '@fortawesome/free-solid-svg-icons';
 import { SimpleGrid } from 'react-native-super-grid';
