@@ -3,6 +3,10 @@ import { FlatList, TextInput } from 'react-native';
 import ReactTestRenderer from 'react-test-renderer';
 import BottomSheetSelect from '../BottomSheetSelect';
 
+// Stub the unused legacy theme hook too, so the same test can run against the
+// pre-fix component without importing its full theme graph.
+jest.mock('../../hooks/use-app-theme', () => ({ __esModule: true, default: () => ({ isDarkMode: false }) }));
+
 // Isolate the legacy component from theme setup and native animation.
 // The repository's existing bottom-sheet mock retains the list.
 jest.mock('tamagui', () => {
