@@ -121,7 +121,7 @@ const OrderActivitySelect = forwardRef(({ onChange, waypoint, activities = [], s
                             </XStack>
                             {waypoint && (
                                 <YStack px='$3' pt='$4' mb='$4' borderTopWidth={1} borderBottomWidth={1} borderColor='$infoBorder' bg='$info'>
-                                    <Text color='$infoText' fontWeight={17} fontWeight='bold' mb='$2' textTransform='uppercase'>
+                                    <Text color='$infoText' fontWeight='bold' mb='$2' textTransform='uppercase'>
                                         Updating activity for:
                                     </Text>
                                     <WaypointItem

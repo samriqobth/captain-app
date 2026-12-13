@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useCallback } from 'react';
+import React, { useRef, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import TrackingMarker from './TrackingMarker';
 import useSocketClusterClient from '../hooks/use-socket-cluster-client';
@@ -10,7 +10,7 @@ const VehicleMarker = ({ vehicle, onPositionChange, onHeadingChange, onMovement,
     const listenerRef = useRef();
     const handleEvent = useCallback((data) => {
         console.log('Incoming data:', data);
-        const movementData = { data };
+        let movementData = { data };
 
         if (data.location && data.location.coordinates) {
             const [latitude, longitude] = data.location.coordinates;
@@ -30,7 +30,7 @@ const VehicleMarker = ({ vehicle, onPositionChange, onHeadingChange, onMovement,
                 markerRef.current.rotate(data.heading);
             }
 
-            if (typeof onPositionChange === 'function') {
+            if (typeof onHeadingChange === 'function') {
                 onHeadingChange(data.heading);
             }
 
