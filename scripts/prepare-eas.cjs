@@ -8,12 +8,30 @@ if (!build || id !== build.env.APP_IDENTIFIER || !['android', 'ios'].includes(pl
 if (profile === 'production' && process.env.CONFIRMED_STORE_ID !== id) {
     throw new Error('Verify the existing store identity before enabling production builds');
 }
-if (!host || (profile !== 'development' && new URL(host).protocol !== 'https:')) {
+let apiUrl;
+try { apiUrl = new URL(host); } catch (_) { /* reported below */ }
+if (!apiUrl || !['http:', 'https:'].includes(apiUrl.protocol) || apiUrl.username || apiUrl.password || apiUrl.search || apiUrl.hash || (profile !== 'development' && apiUrl.protocol !== 'https:')) {
     throw new Error('Configure FLEETBASE_HOST for this EAS environment');
+}
+const configured = (key) => Boolean(process.env[key]?.trim()) && !/^(offline|ci|test)?[-_]?placeholder$/i.test(process.env[key].trim());
+
+// Navigator supports a scoped platform onboarding token and legacy org access.
+// Do not inject an administrative key merely to satisfy this check.
+if (!configured('FLEETBASE_PLATFORM_TOKEN') && !configured('FLEETBASE_KEY')) {
+    throw new Error('Configure the scoped Navigator sign-in credential');
+}
+if (!['true', 'false'].includes(process.env.NAVIGATOR_V3)) throw new Error('Select NAVIGATOR_V3 explicitly');
+
+const socketPort = Number(process.env.SOCKETCLUSTER_PORT);
+if (!configured('SOCKETCLUSTER_HOST') || !Number.isInteger(socketPort) || socketPort < 1 || socketPort > 65535 || !['true', 'false'].includes(process.env.SOCKETCLUSTER_SECURE) || !process.env.SOCKETCLUSTER_PATH?.startsWith('/')) {
+    throw new Error('Configure the SocketCluster endpoint explicitly');
+}
+if (profile !== 'development' && process.env.SOCKETCLUSTER_SECURE !== 'true') {
+    throw new Error('Use a secure SocketCluster endpoint outside development');
 }
 
 // react-native-config embeds these values in the binary. Never copy the whole environment.
-const keys = ['APP_IDENTIFIER', 'APP_NAME', 'APP_LINK_PREFIX', 'FLEETBASE_HOST', 'FLEETBASE_KEY', 'GOOGLE_MAPS_API_KEY', 'ANDROID_MAPS_SDK_KEY', 'TRANSISTORSOFT_LICENSE_KEY_ANDROID', 'TRANSISTORSOFT_LICENSE_KEY_IOS', 'NAVIGATOR_V3'];
+const keys = ['SOCKETCLUSTER_HOST', 'SOCKETCLUSTER_PORT', 'SOCKETCLUSTER_PATH', 'SOCKETCLUSTER_SECURE', 'FLEETBASE_PUSH_APP', 'FLEETBASE_PLATFORM_TOKEN', 'APP_IDENTIFIER', 'APP_NAME', 'APP_LINK_PREFIX', 'FLEETBASE_HOST', 'FLEETBASE_KEY', 'GOOGLE_MAPS_API_KEY', 'ANDROID_MAPS_SDK_KEY', 'TRANSISTORSOFT_LICENSE_KEY_ANDROID', 'TRANSISTORSOFT_LICENSE_KEY_IOS', 'NAVIGATOR_V3'];
 // The native Android Maps SDK uses a package/certificate-restricted key.
 // HTTP Google services must not receive that key.
 if (platform === 'android') {
@@ -31,7 +49,6 @@ const lines = keys.filter(key => process.env[key]).map(key => {
     }
     return key + '=' + process.env[key];
 });
-fs.writeFileSync('.env', lines.join('\n') + '\n', { flag: 'wx', mode: 0o600 });
 
 if (platform === 'android') {
     const file = process.env.GOOGLE_SERVICES_JSON;
@@ -47,3 +64,5 @@ if (platform === 'android') {
         fs.copyFileSync(file, 'android/app/google-services.json', fs.constants.COPYFILE_EXCL);
     }
 }
+
+fs.writeFileSync('.env', lines.join('\n') + '\n', { flag: 'wx', mode: 0o600 });
