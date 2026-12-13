@@ -54,7 +54,6 @@ const CameraCapture = ({ onDone }: CameraCaptureScreenProps) => {
         try {
             const photo = await cameraRef.current.takePhoto({
                 flash: 'off',
-                qualityPrioritization: 'balanced',
             });
             toast.info('Photo captured.', { position: ToastPosition.TOP });
 
@@ -124,7 +123,7 @@ const CameraCapture = ({ onDone }: CameraCaptureScreenProps) => {
     return (
         <YStack flex={1}>
             <YStack flex={1} height={screenHeight - MENU_BAR_HEIGHT}>
-                <Camera ref={cameraRef} style={{ flex: 1, width: '100%', height: '100%' }} device={device} isActive={cameraActive} photo={true} />
+                <Camera ref={cameraRef} style={{ flex: 1, width: '100%', height: '100%' }} device={device} isActive={cameraActive} photo={true} photoQualityBalance="balanced" />
             </YStack>
             <YStack width='100%' height={MENU_BAR_HEIGHT} bg='$background' py='$3' space='$4' borderTopWidth={1} borderColor='$borderColorWithShadow'>
                 <XStack ai='center' jc='space-between' px='$4'>

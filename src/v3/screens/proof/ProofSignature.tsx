@@ -244,7 +244,7 @@ export function ProofSignature({ orderId, activityCode, activityLabel, expected,
     const stops = orderStops(payload);
     // The waypoint the order is at, when the order says; otherwise its drop-off, which is where a signature is asked for.
     const stop = stops.find((candidate) => !!candidate.id && candidate.id === payload.current_waypoint) ?? stops.find((candidate) => candidate.type === 'dropoff') ?? stops[stops.length - 1];
-    const placeName = placeLines(stop as Record<string, unknown> | undefined).title;
+    const placeName = placeLines(stop).title;
     const itemCount = (payload.entities ?? []).length || expected.length;
     const itemsText = itemCount > 0 ? t('ui.itemCount', { count: itemCount }) : undefined;
     const orderNumber = trackingNumberOf(order);

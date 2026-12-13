@@ -15,6 +15,7 @@ import { getString } from './storage';
 import { themes } from '../../tamagui.themes';
 import { APP_THEME_KEY } from '../hooks/use-app-theme';
 
+/** @param {string | null} [key] */
 export function getTheme(key = null) {
     const themeName = getString(APP_THEME_KEY);
     if (themeName) {

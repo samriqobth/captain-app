@@ -150,7 +150,7 @@ const papersDir = (files: NonNullable<ReturnType<typeof fs>>) => `${files.Docume
 const fs = () => {
     try {
         const module = require('react-native-fs');
-        return (module.default ?? module) as typeof import('react-native-fs').default;
+        return (module.default ?? module) as typeof import('react-native-fs');
     } catch {
         return null;
     }

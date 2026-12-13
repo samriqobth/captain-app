@@ -126,7 +126,7 @@ export function FailedDeliveryScreen({ orderId, waypoint, initialReason, initial
     const stops = orderStops(payload);
     const failedStop = (waypoint ? stops.find((s) => s.id === waypoint) : undefined) ?? currentDestination(payload) ?? stops[stops.length - 1];
     const failedPoint = coordsOfPoint(failedStop?.location);
-    const placeName = placeLines(failedStop as Record<string, unknown> | undefined).title ?? '';
+    const placeName = placeLines(failedStop).title ?? '';
     const dayWaypoint = day.waypoints.find((w) => w.orderId === orderId && !w.done && (!failedStop?.id || w.placeId === failedStop.id || w.kind === 'dropoff'));
     const waypointNumber = dayWaypoint?.number ?? (failedStop ? stops.indexOf(failedStop) + 1 : undefined);
     const lastNumber = day.waypoints.length;
@@ -338,7 +338,7 @@ export function FailedDeliveryScreen({ orderId, waypoint, initialReason, initial
         let n = 0;
         return stops.flatMap((stop, index) => {
             const point = coordsOfPoint(stop.location);
-            return point ? [{ id: stop.id ?? String(index), point, sequence: index + 1, kind: markerKindOf(stop.type), ...(stop.type === 'waypoint' ? { number: ++n } : {}), name: placeLines(stop as Record<string, unknown>).title }] : [];
+            return point ? [{ id: stop.id ?? String(index), point, sequence: index + 1, kind: markerKindOf(stop.type), ...(stop.type === 'waypoint' ? { number: ++n } : {}), name: placeLines(stop).title }] : [];
         });
     }, [stops]);
 
@@ -413,7 +413,7 @@ export function FailedDeliveryScreen({ orderId, waypoint, initialReason, initial
     if (phase === 'sent' && sent) {
         ({ body, foot } = sentView());
     } else if (phase === 'neighbour') {
-        const street = placeLines(failedStop as Record<string, unknown> | undefined).address ?? placeName;
+        const street = placeLines(failedStop).address ?? placeName;
         body = (
             <YStack gap={10} testID="fail-neighbour">
                 <XStack gap={8}>

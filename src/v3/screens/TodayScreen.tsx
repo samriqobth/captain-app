@@ -1300,7 +1300,7 @@ export function TodayScreen({
                         {/* The shift strip, hours rings and break warnings sit last, below the shortcuts. */}
                         {shiftPanel}
 
-                        {vehicleLoading && state !== 'loading' && state !== 'error' ? <EntrySkeleton testID="home-vehicle-loading" /> : null}
+                        {vehicleLoading ? <EntrySkeleton testID="home-vehicle-loading" /> : null}
 
                         {rows.length ? (
                                 <Rise delay={140}>

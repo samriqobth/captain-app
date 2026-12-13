@@ -20,7 +20,7 @@ import { MIN_RECORDING_MS, VOICE_CONTENT_TYPE, voiceFileName, type RecorderStart
 const sound = () => require('react-native-nitro-sound') as typeof import('react-native-nitro-sound');
 const files = () => {
     const module = require('react-native-fs');
-    return (module.default ?? module) as typeof import('react-native-fs').default;
+    return (module.default ?? module) as typeof import('react-native-fs');
 };
 
 type Sound = ReturnType<typeof import('react-native-nitro-sound').createSound>;

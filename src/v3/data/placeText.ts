@@ -7,7 +7,7 @@
  * behind by the empty parts. They are not part of the address, so they are
  * trimmed before anything is shown. Used by every screen that names a place.
  */
-type PlaceLike = Record<string, unknown> | null | undefined;
+type PlaceLike = Partial<Record<'name' | 'address' | 'street1' | 'city' | 'country', unknown>> | null | undefined;
 
 const text = (value: unknown): string | undefined => (typeof value === 'string' && value.trim() ? value : undefined);
 

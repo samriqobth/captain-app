@@ -1,3 +1,4 @@
+/// <reference lib="dom" />
 /**
  * The signing surface of the proof-by-signature screen (design round 3,
  * SignatureA and SignatureB).

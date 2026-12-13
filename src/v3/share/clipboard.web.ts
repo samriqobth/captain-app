@@ -1,3 +1,4 @@
+/// <reference lib="dom" />
 /** The browser's clipboard. */
 export async function copyText(text: string): Promise<boolean> {
     try {
