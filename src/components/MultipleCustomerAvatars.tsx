@@ -1,5 +1,5 @@
 import React from 'react';
-import { Avatar, XStack, Text, useTheme } from 'tamagui';
+import { Avatar, XStack, Text } from 'tamagui';
 
 interface MultipleCustomerAvatarsProps {
     customers: Customer[];

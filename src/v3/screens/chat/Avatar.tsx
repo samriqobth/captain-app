@@ -10,7 +10,7 @@ import { YStack } from 'tamagui';
 import { Body } from '../../ui/Text';
 
 /* Identity tones from the round 3 inbox. Dark enough for white initials in both themes. */
-const TONES = ['#2E63D9', '#5B4BC4', '#3A4A63', '#8A4B1F', '#1F7A6B'];
+const TONES = ['#2E63D9', '#5B4BC4', '#3A4A63', '#8A4B1F', '#1F7A6B'] as const;
 
 export function initialsOf(name?: string | null): string {
     const words = (name ?? '').trim().split(/\s+/).filter(Boolean);
@@ -20,7 +20,7 @@ export function initialsOf(name?: string | null): string {
     return (first + last).toUpperCase();
 }
 
-function toneOf(seed: string): string {
+function toneOf(seed: string): (typeof TONES)[number] {
     let hash = 0;
     for (let i = 0; i < seed.length; i += 1) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
     return TONES[hash % TONES.length];

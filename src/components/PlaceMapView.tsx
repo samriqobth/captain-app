@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
-import { YStack, useTheme } from 'tamagui';
+import { YStack } from 'tamagui';
 import { restoreFleetbasePlace, getCoordinates } from '../utils/location';
 import LocationMarker from './LocationMarker';
 import useFleetbase from '../hooks/use-fleetbase';

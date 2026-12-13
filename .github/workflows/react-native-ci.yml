@@ -82,6 +82,7 @@ jobs:
               run: yarn web:build
 
     android_build:
+        if: ${{ false }} # Native builds run only on EAS Remote
         runs-on: ubuntu-latest
         needs: install_and_test
         steps:
@@ -211,6 +212,7 @@ jobs:
                   retention-days: 30
 
     ios_build:
+        if: ${{ false }} # Native builds run only on EAS Remote
         runs-on: macos-latest
         needs: install_and_test
         steps:

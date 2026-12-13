@@ -1,4 +1,11 @@
 {
     "name": "NavigatorApp",
-    "displayName": "NavigatorApp"
+    "displayName": "NavigatorApp",
+    "owner": "sambasam",
+    "slug": "navigatorapp",
+    "extra": {
+        "eas": {
+            "projectId": "456ef9a6-6e8f-43d1-98ef-ec912fd82eea"
+        }
+    }
 }

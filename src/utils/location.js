@@ -879,9 +879,10 @@ export function parseAutocompleteAddress(description = '') {
     return result;
 }
 
+const DEFAULT_LATITUDE = 1.369;
+const DEFAULT_LONGITUDE = 103.8864;
+
 export function getDefaultCoordinates() {
-    const DEFAULT_LATITUDE = 1.369;
-    const DEFAULT_LONGITUDE = 103.8864;
     const DEFAULT_COORDINATES = config('DEFAULT_COORDINATES', `${DEFAULT_LATITUDE},${DEFAULT_LONGITUDE}`);
     const [latitude, longitude] = DEFAULT_COORDINATES.split(',');
 

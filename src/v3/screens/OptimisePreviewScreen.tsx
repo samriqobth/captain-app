@@ -47,6 +47,7 @@ import { OptimiseMap, type OptimiseMapMode } from './optimise/OptimiseMap';
 import { ScopeSheet, type ScopeChoice } from './optimise/ScopeSheet';
 import { firstGuess, heldIds, lineLengthM, simulate } from './optimise/plan';
 import { DayPill, DropGap, GuessRow, ListLabel, ProgressCard, ResultRow, RowMark, SavingStrip, StateMessage, type ProgressStep } from './optimise/parts';
+import { useShade } from '../ui/shade';
 
 export interface OptimisePreviewScreenProps {
     manifestId: string;
@@ -81,6 +82,7 @@ const signedMin = (ms: number, t: T) => {
 };
 
 export function OptimisePreviewScreen({ manifestId, choose, onDone }: OptimisePreviewScreenProps) {
+    const shade = useShade();
     const { t } = useTranslation();
     const theme = useTheme();
     const insets = useSafeAreaInsets();
@@ -250,7 +252,7 @@ export function OptimisePreviewScreen({ manifestId, choose, onDone }: OptimisePr
     /* -- Use it ---------------------------------------------------------------------------------- */
 
     const using = useRef(false);
-    const use = useCallback(async () => {
+    const applyRoute = useCallback(async () => {
         if (!proposal || using.current) return;
         using.current = true;
         setNotice(null);
@@ -784,12 +786,12 @@ export function OptimisePreviewScreen({ manifestId, choose, onDone }: OptimisePr
                                   <Button onPress={() => start({ aim: 'windows' })} testID="optimise-meet-windows">
                                       {t('optimiseFlow.late.meetEvery')}
                                   </Button>
-                                  <Button variant="secondary" onPress={() => void use()} loading={isSaving} testID="optimise-use-anyway">
+                                  <Button variant="secondary" onPress={() => void applyRoute()} loading={isSaving} testID="optimise-use-anyway">
                                       {savesTime ? t('optimiseFlow.late.useAnywaySaves', { count: Math.round((shorterS as number) / 60) }) : t('optimiseFlow.late.useAnyway')}
                                   </Button>
                               </YStack>
                           )
-                        : pair({ label: t('routeOptimise.keepMine'), onPress: close, testID: 'optimise-discard' }, { label: t('routeOptimise.useThisRoute'), onPress: () => void use(), loading: isSaving, testID: 'optimise-apply' })}
+                        : pair({ label: t('routeOptimise.keepMine'), onPress: close, testID: 'optimise-discard' }, { label: t('routeOptimise.useThisRoute'), onPress: () => void applyRoute(), loading: isSaving, testID: 'optimise-apply' })}
             </>
         );
     }
@@ -853,11 +855,11 @@ export function OptimisePreviewScreen({ manifestId, choose, onDone }: OptimisePr
                 paddingHorizontal={16}
                 gap={10}
                 overflow="hidden"
-                shadowColor="#000000"
-                shadowOpacity={0.5}
+                shadowColor="$shadowColor"
+                shadowOpacity={shade(0.5)}
                 shadowRadius={36}
                 shadowOffset={{ width: 0, height: -14 }}
-                elevation={16}
+                elevationAndroid={16}
                 accessibilityViewIsModal
                 testID="optimise-sheet"
             >

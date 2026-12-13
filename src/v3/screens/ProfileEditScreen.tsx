@@ -32,7 +32,7 @@ import { Avatar, Card, MenuRow, Screen, Section, SmallButton } from './me/parts'
 import type { CapturedPhoto } from '../../components/CameraCapture';
 
 /* VisionCamera initialises its native module at import; load it only when the driver asks for a photo. */
-const lazyCamera = () => require('../../components/CameraCapture').default as React.ComponentType<{ onDone?: (photos: CapturedPhoto[]) => void }>;
+const lazyCamera = () => require('../../components/CameraCapture').default as React.ComponentType<{ onDone?: (photos: CapturedPhoto[]) => void; appearance?: 'legacy' | 'waypoint' }>;
 
 /** Deliberately not `status`, `vehicle`, `vendor` or `job` — dispatch owns those. */
 const FIELDS = [
@@ -190,7 +190,7 @@ export function ProfileEditScreen({
             {camera
                 ? (() => {
                       const Camera = lazyCamera();
-                      return <Camera onDone={(taken) => void takePhoto(taken)} />;
+                      return <Camera appearance="waypoint" onDone={(taken) => void takePhoto(taken)} />;
                   })()
                 : null}
 

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import Collapsible from 'react-native-collapsible';
 import { faCheck } from '@fortawesome/free-solid-svg-icons';
-import { YStack, XStack, Button, Text, useTheme } from 'tamagui';
-import { WaypointCircle, WaypointItem, WaypointCollapseButton, CIRCLE_SIZE } from './OrderWaypointList';
+import { YStack, XStack, useTheme } from 'tamagui';
+import { WaypointItem, WaypointCollapseButton, CIRCLE_SIZE } from './OrderWaypointList';
 
 interface Waypoint {
     address: string;

@@ -1,10 +1,10 @@
-import { useRef, useEffect, useCallback, useState } from 'react';
+import { useRef, useEffect, useCallback } from 'react';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
-import { FlatList, RefreshControl, Pressable, Keyboard } from 'react-native';
-import { Text, YStack, XStack, Button, Avatar, Separator, useTheme } from 'tamagui';
+import { Keyboard } from 'react-native';
+import { Text, YStack, XStack, Button, useTheme } from 'tamagui';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
-import { faPlus, faChevronLeft } from '@fortawesome/free-solid-svg-icons';
-import { last, abbreviateName, later } from '../utils';
+import { faChevronLeft } from '@fortawesome/free-solid-svg-icons';
+import { later } from '../utils';
 import { formatWhatsAppTimestamp } from '../utils/format';
 import { useChat } from '../contexts/ChatContext';
 import { useAuth } from '../contexts/AuthContext';

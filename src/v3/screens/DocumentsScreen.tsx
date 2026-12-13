@@ -22,7 +22,7 @@ import { SheetModal } from '../ui/SheetModal';
 import { space } from '../theme/tokens';
 import { useTranslation } from '../i18n/useTranslation';
 import { useDriverDocuments, type DocumentStatus, type DriverDocument } from '../data';
-import { Card, Icon, Screen, SmallButton, useColor, type IconName } from './me/parts';
+import { Card, Icon, Screen, SmallButton, type IconName } from './me/parts';
 import { PullRefresh } from '../ui/PullRefresh';
 
 /* Loaded when the driver first asks for a photo, so opening the screen never touches the picker's native module. */
@@ -40,22 +40,21 @@ type Source = 'camera' | 'library' | 'file';
 /* Legible as a document, small enough for a mobile connection: the bytes travel as base64 inside a JSON body. */
 const PHOTO_OPTIONS = { mediaType: 'photo' as const, includeBase64: true, maxWidth: 2200, maxHeight: 2200, quality: 0.8 as const };
 
-const TONE: Record<DocumentStatus, { color: string; fill: string; border: string; icon: IconName }> = {
+const TONE = {
     missing: { color: 'textSecondary', fill: '$surfaceRaised', border: '$border', icon: 'plus' },
     submitted: { color: 'warning', fill: '$warningFill', border: '$warningBorder', icon: 'sync' },
     approved: { color: 'success', fill: '$successFill', border: '$successBorder', icon: 'tick' },
     rejected: { color: 'danger', fill: '$dangerFill', border: '$dangerBorder', icon: 'issue' },
-};
+} as const satisfies Record<DocumentStatus, { color: string; fill: string; border: string; icon: IconName }>;
 
 type Notice = 'needs-connection' | 'failed' | 'no-camera' | 'sent' | 'too-large';
 
 function StatusTag({ status, label }: { status: DocumentStatus; label: string }) {
     const tone = TONE[status];
-    const color = useColor(tone.color);
     return (
-        <XStack alignSelf="flex-start" alignItems="center" gap={6} paddingHorizontal={10} height={28} borderRadius={14} borderWidth={1} borderColor={tone.border as never} backgroundColor={tone.fill as never}>
+        <XStack alignSelf="flex-start" alignItems="center" gap={6} paddingHorizontal={10} height={28} borderRadius={14} borderWidth={1} borderColor={tone.border} backgroundColor={tone.fill}>
             <Icon name={tone.icon} size={14} color={tone.color} strokeWidth={2.6} />
-            <Body fontSize={13} lineHeight={17} fontWeight="800" color={color}>
+            <Body fontSize={13} lineHeight={17} fontWeight="800" color={`$${tone.color}`}>
                 {label}
             </Body>
         </XStack>

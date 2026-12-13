@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useRef, useMemo, forwardRef, useImperativeHandle } from 'react';
-import { Animated, SafeAreaView, Pressable, FlatList, LayoutAnimation, UIManager, Platform } from 'react-native';
-import { Button, Text, YStack, XStack, Separator, useTheme } from 'tamagui';
+import React, { useRef, useMemo, forwardRef, useImperativeHandle } from 'react';
+import { Pressable } from 'react-native';
+import { Text, YStack, XStack, useTheme } from 'tamagui';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faLightbulb, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { toast, ToastPosition } from '@backpackapp-io/react-native-toast';
@@ -121,7 +121,7 @@ const OrderActivitySelect = forwardRef(({ onChange, waypoint, activities = [], s
                             </XStack>
                             {waypoint && (
                                 <YStack px='$3' pt='$4' mb='$4' borderTopWidth={1} borderBottomWidth={1} borderColor='$infoBorder' bg='$info'>
-                                    <Text color='$infoText' fontWeight={17} fontWeight='bold' mb='$2' textTransform='uppercase'>
+                                    <Text color='$infoText' fontWeight='bold' mb='$2' textTransform='uppercase'>
                                         Updating activity for:
                                     </Text>
                                     <WaypointItem

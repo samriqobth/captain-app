@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { useColorScheme, Appearance } from 'react-native';
+import { useColorScheme } from 'react-native';
 import useStorage, { getString, setString } from './use-storage';
 import { navigatorConfig } from '../utils/navigator-config';
 import { getTheme } from '../utils/theme';

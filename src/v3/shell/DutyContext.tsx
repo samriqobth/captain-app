@@ -98,8 +98,13 @@ export function DutyProvider({ children, isOnline = false, onToggleOnline, break
     return <DutyContext.Provider value={value}>{children}</DutyContext.Provider>;
 }
 
+/** Optional access for components that can render outside the duty provider. */
+export function useOptionalDuty(): DutyContextValue | null {
+    return useContext(DutyContext);
+}
+
 export function useDuty(): DutyContextValue {
-    const ctx = useContext(DutyContext);
+    const ctx = useOptionalDuty();
     if (!ctx) throw new Error('useDuty must be used within a DutyProvider');
     return ctx;
 }

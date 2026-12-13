@@ -327,6 +327,8 @@ export function ConversationScreen({
     useMarkChannelRead(channel, me?.id, isOnline);
 
     const [draft, setDraft] = useState(initialText ?? '');
+    // The quick reply being sent, for its spinner.
+    const [quickSending, setQuickSending] = useState<string | null>(null);
     const [pending, setPending] = useState<{ file: UploadedFile; uri?: string }[]>([]);
     const [waiting, setWaiting] = useState<WaitingMessage[]>([]);
     const [sheetOpen, setSheetOpen] = useState(false);
@@ -649,8 +651,6 @@ export function ConversationScreen({
     const canWrite = !!me && !closed;
     const hasDraft = draft.trim().length > 0 || pending.length > 0;
     const canSend = canWrite && hasDraft && !isUploading && !isSending;
-    // The quick reply being sent, for its spinner.
-    const [quickSending, setQuickSending] = useState<string | null>(null);
     const recording = recorder.phase !== 'idle';
     const muted = theme.textSecondary?.val as string;
 

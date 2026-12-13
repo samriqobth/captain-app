@@ -22,7 +22,7 @@ import { Spinner, XStack, YStack } from 'tamagui';
 import { Body, Secondary } from '../../ui/Text';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatClock } from '../../format';
-import { useDeviceLocation, useDuty } from '../../shell';
+import { useDeviceLocation, useOptionalDuty } from '../../shell';
 import { useNavigatorSettings } from '../../data/useNavigatorSettings';
 import { mondayOf, useHours, useShiftWeek, type Hours, type Shift } from '../../data/shifts';
 import { liveHours, reconcileBreak, useDrivingMeter, useLocalBreak } from '../../data/breakStore';
@@ -423,10 +423,6 @@ export function TakeBreakButton({ onPress, onBreak, t, flex }: { onPress?: () =>
  * (the duty is set to it optimistically with the tap). False outside a DutyProvider.
  */
 function useStartingBreak(): boolean {
-    try {
-        const { isChanging, duty } = useDuty();
-        return isChanging && duty === 'break';
-    } catch {
-        return false;
-    }
+    const duty = useOptionalDuty();
+    return duty?.isChanging === true && duty.duty === 'break';
 }

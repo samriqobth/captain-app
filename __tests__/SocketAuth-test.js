@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { createSocketAuth, fetchSocketToken, jwtLifetimeSeconds, socketClientTag, socketTokenUrl, SocketTokenError } from '../src/services/socket-auth';
 
 const HOST = 'https://fleetbase.example.test';

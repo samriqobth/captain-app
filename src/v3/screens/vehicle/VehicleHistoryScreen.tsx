@@ -30,7 +30,7 @@ import type { IssueRecord } from '../../data/useIssues';
 import type { InspectionSubmissionRecord } from '../../data/useInspections';
 import { useVehicleActivity, useVehicleIssues, type VehicleEvent, type VehicleEventKind } from '../../data/useVehicleRecords';
 import { humanizeStatus } from '../../theme/status';
-import { Chip, useColor } from '../me/parts';
+import { Chip } from '../me/parts';
 import { groupOf, isOpenIssue, priorityLook } from '../me/issueTaxonomy';
 import { priorityLabel, groupLabel } from '../me/issueParts';
 import { FootBar } from '../inspection/parts';
@@ -148,7 +148,7 @@ export function VehicleHistoryScreen({
     const { t } = useTranslation();
     const { isOnline } = useSync();
     const screen = useScreenStyle();
-    const line = useColor('border');
+    const line = '$border';
     const { vehicle } = useVehicle(vehicleId, undefined, reloadToken);
     const activity = useVehicleActivity(vehicleId, reloadToken);
     const issues = useVehicleIssues(vehicleId, reloadToken);

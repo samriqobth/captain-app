@@ -1,3 +1,4 @@
+/// <reference lib="dom" />
 /**
  * Hosted preview mode, for a web build that runs inside another site's frame, such as AppHelm's
  * brand preview and its store screenshots. It is off unless the bundle was built with

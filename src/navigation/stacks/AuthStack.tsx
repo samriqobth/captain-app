@@ -3,7 +3,7 @@ import PhoneLoginScreen from '../../screens/PhoneLoginScreen';
 import PhoneLoginVerifyScreen from '../../screens/PhoneLoginVerifyScreen';
 import CreateAccountScreen from '../../screens/CreateAccountScreen';
 import CreateAccountVerifyScreen from '../../screens/CreateAccountVerifyScreen';
-import { useIsNotAuthenticated, useIsAuthenticated } from '../../contexts/AuthContext';
+import { useIsNotAuthenticated } from '../../contexts/AuthContext';
 
 export const Login = {
     if: useIsNotAuthenticated,

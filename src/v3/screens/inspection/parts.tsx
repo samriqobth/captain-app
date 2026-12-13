@@ -336,7 +336,7 @@ export function FootButton({ label, kind = 'primary', onPress, loading, testID, 
             {loading ? (
                 <Spinner size="small" color={color} />
             ) : (
-                <Body fontSize={kind === 'secondary' ? 16 : kind === 'off' ? 17 : 18} lineHeight={23} fontWeight={kind === 'secondary' ? '700' : '800'} color={color} numberOfLines={1}>
+                <Body fontSize={kind === 'secondary' ? 16 : kind === 'off' ? 17 : 18} lineHeight={23} fontWeight={kind === 'secondary' ? '700' : '800'} color={kind === 'primary' ? '$onPrimary' : kind === 'off' ? '$textSecondary' : '$textPrimary'} numberOfLines={1}>
                     {label}
                 </Body>
             )}

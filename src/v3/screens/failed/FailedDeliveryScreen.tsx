@@ -69,6 +69,7 @@ import { SignaturePad, NO_INK, type Ink, type SignaturePadHandle } from '../proo
 import { formatClock } from '../../format';
 import { BoxInput, CardRow, EvidenceTile, FailIcon, FootAction, OutcomeRow, PartLabel, RoundButton, StateMessage } from './parts';
 import { FailWaiting } from './FailWaiting';
+import { useShade } from '../../ui/shade';
 
 export interface FailedDeliveryScreenProps {
     orderId: string;
@@ -101,6 +102,7 @@ type Sent = { outcome: FailOutcome | 'dispatch'; queued: boolean; before?: numbe
 const SAME_PLACE_M = 30;
 
 export function FailedDeliveryScreen({ orderId, waypoint, initialReason, initialOutcome, workOrder, driverId, onClose, onDone, onOpenCamera, onOpenChat, openUrl = (url) => Linking.openURL(url), now = () => new Date() }: FailedDeliveryScreenProps) {
+    const shade = useShade();
     const { t } = useTranslation();
     const theme = useTheme();
     const insets = useSafeAreaInsets();
@@ -126,7 +128,7 @@ export function FailedDeliveryScreen({ orderId, waypoint, initialReason, initial
     const stops = orderStops(payload);
     const failedStop = (waypoint ? stops.find((s) => s.id === waypoint) : undefined) ?? currentDestination(payload) ?? stops[stops.length - 1];
     const failedPoint = coordsOfPoint(failedStop?.location);
-    const placeName = placeLines(failedStop as Record<string, unknown> | undefined).title ?? '';
+    const placeName = placeLines(failedStop).title ?? '';
     const dayWaypoint = day.waypoints.find((w) => w.orderId === orderId && !w.done && (!failedStop?.id || w.placeId === failedStop.id || w.kind === 'dropoff'));
     const waypointNumber = dayWaypoint?.number ?? (failedStop ? stops.indexOf(failedStop) + 1 : undefined);
     const lastNumber = day.waypoints.length;
@@ -338,7 +340,7 @@ export function FailedDeliveryScreen({ orderId, waypoint, initialReason, initial
         let n = 0;
         return stops.flatMap((stop, index) => {
             const point = coordsOfPoint(stop.location);
-            return point ? [{ id: stop.id ?? String(index), point, sequence: index + 1, kind: markerKindOf(stop.type), ...(stop.type === 'waypoint' ? { number: ++n } : {}), name: placeLines(stop as Record<string, unknown>).title }] : [];
+            return point ? [{ id: stop.id ?? String(index), point, sequence: index + 1, kind: markerKindOf(stop.type), ...(stop.type === 'waypoint' ? { number: ++n } : {}), name: placeLines(stop).title }] : [];
         });
     }, [stops]);
 
@@ -413,7 +415,7 @@ export function FailedDeliveryScreen({ orderId, waypoint, initialReason, initial
     if (phase === 'sent' && sent) {
         ({ body, foot } = sentView());
     } else if (phase === 'neighbour') {
-        const street = placeLines(failedStop as Record<string, unknown> | undefined).address ?? placeName;
+        const street = placeLines(failedStop).address ?? placeName;
         body = (
             <YStack gap={10} testID="fail-neighbour">
                 <XStack gap={8}>
@@ -524,7 +526,7 @@ export function FailedDeliveryScreen({ orderId, waypoint, initialReason, initial
                     borderTopWidth={1}
                     borderColor="$border"
                     shadowColor="$shadowColor"
-                    shadowOpacity={0.5}
+                    shadowOpacity={shade(0.5)}
                     shadowRadius={36}
                     shadowOffset={{ width: 0, height: -14 }}
                     testID="fail-sheet"

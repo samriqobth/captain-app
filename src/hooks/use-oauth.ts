@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { authorize } from 'react-native-app-auth';
 import { config } from '../utils';
 import { appleAuth } from '@invertase/react-native-apple-authentication';
-import { toast, ToastPosition } from '@backpackapp-io/react-native-toast';
+import { toast } from '@backpackapp-io/react-native-toast';
 import useFleetbase from '../hooks/use-fleetbase';
 import { useAuth } from '../contexts/AuthContext';
 import { useNotification } from '../contexts/NotificationContext';

@@ -1,3 +1,4 @@
+/* global jest:readonly */
 /**
  * Native modules with no JS fallback. Kept deliberately small — mock only what
  * a unit test cannot construct, so tests still exercise real code paths.

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView, ScrollView } from 'react-native';
 import { Spinner, Text, YStack, XStack, Button, Input, useTheme } from 'tamagui';
@@ -8,7 +8,7 @@ import { faBuildingUser, faHouse, faBuilding, faHotel, faHospital, faSchool, faC
 import { Place } from '@fleetbase/sdk';
 import { useAuth } from '../contexts/AuthContext';
 import { formattedAddressFromSerializedPlace, restoreFleetbasePlace } from '../utils/location';
-import { isEmpty, toBoolean } from '../utils';
+import { toBoolean } from '../utils';
 import usePromiseWithLoading from '../hooks/use-promise-with-loading';
 import useCurrentLocation from '../hooks/use-current-location';
 import useSavedLocations from '../hooks/use-saved-locations';

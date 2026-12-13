@@ -1,104 +1,60 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
-/**
- * Custom Hook: useEventBuffer
- * Buffers incoming events and processes them at defined intervals.
- *
- * @param {Function} eventHandler - Function to handle each processed event.
- * @param {number} waitTime - Interval time in milliseconds to process events.
- * @returns {Object} - Provides methods to add and clear events.
- */
-const useEventBuffer = (eventHandler, waitTime = 3000) => {
-    const eventsRef = useRef([]);
-    const isProcessingRef = useRef(false);
-    const intervalIdRef = useRef(null);
+type BufferedEvent = { created_at?: string; data?: unknown };
 
-    /**
-     * Adds a new event to the buffer.
-     *
-     * @param {Object} event - The event to add.
-     */
-    const addEvent = (event) => {
-        eventsRef.current.push(event);
-    };
+const eventTime = (event: BufferedEvent) => {
+    const time = Date.parse(event.created_at ?? '');
+    return Number.isFinite(time) ? time : 0;
+};
 
-    /**
-     * Clears all buffered events.
-     */
-    const clearEvents = () => {
-        eventsRef.current = [];
-    };
+/** Buffer socket events, preserving the existing one-second animation cadence. */
+const useEventBuffer = (eventHandler: (data: unknown) => void, waitTime = 3000) => {
+    const pending = useRef<BufferedEvent[]>([]);
+    const batch = useRef<BufferedEvent[]>([]);
+    const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const active = useRef(false);
+    const handler = useRef(eventHandler);
+    useEffect(() => { handler.current = eventHandler; }, [eventHandler]);
 
-    /**
-     * Delays execution for a specified time.
-     *
-     * @param {number} ms - Milliseconds to delay.
-     * @returns {Promise}
-     */
-    const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const addEvent = useCallback((event: BufferedEvent) => {
+        if (active.current && event && event.data != null) pending.current.push(event);
+    }, []);
 
-    /**
-     * Processes buffered events sequentially.
-     */
-    const processEvents = async () => {
-        if (isProcessingRef.current || eventsRef.current.length === 0) return;
-
-        isProcessingRef.current = true;
-
-        // Sort events by created_at
-        eventsRef.current.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
-
-        // Process each event
-        for (const event of eventsRef.current) {
-            const { event: eventName, data } = event;
-
-            // Log incoming event
-            console.log(`EventBuffer: ${eventName} - #${data.additionalData.index} (${event.created_at}) [ ${data.location.coordinates.join(' ')} ]`);
-
-            // Execute the event handler
-            if (typeof eventHandler === 'function') {
-                eventHandler(data);
-            }
-
-            // Wait before processing the next event
-            await delay(1000);
-        }
-
-        // Clear the buffer after processing
-        clearEvents();
-        isProcessingRef.current = false;
-    };
-
-    /**
-     * Starts the event processing interval.
-     */
-    const start = () => {
-        if (intervalIdRef.current) return; // Prevent multiple intervals
-
-        intervalIdRef.current = setInterval(() => {
-            processEvents();
-        }, waitTime);
-    };
-
-    /**
-     * Stops the event processing interval.
-     */
-    const stop = () => {
-        if (intervalIdRef.current) {
-            clearInterval(intervalIdRef.current);
-            intervalIdRef.current = null;
-        }
-    };
+    const clearEvents = useCallback(() => {
+        pending.current = [];
+        batch.current = [];
+        if (timer.current !== null) clearTimeout(timer.current);
+        timer.current = null;
+    }, []);
 
     useEffect(() => {
-        start();
-
-        // Clean up on unmount
-        return () => {
-            stop();
+        active.current = true;
+        const next = () => {
+            timer.current = null;
+            if (!active.current) return;
+            const event = batch.current.shift();
+            if (!event) return;
+            try {
+                handler.current(event.data);
+            } catch (error) {
+                console.warn('Tracking event handler failed:', error);
+            }
+            // clearEvents may have been called by the handler itself.
+            if (active.current && batch.current.length) timer.current = setTimeout(next, 1000);
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [waitTime]); // Restart if waitTime changes
+        const interval = setInterval(() => {
+            if (!active.current || timer.current !== null || !pending.current.length) return;
+            batch.current = pending.current.sort((a, b) => eventTime(a) - eventTime(b));
+            pending.current = [];
+            next();
+        }, waitTime);
+
+        return () => {
+            active.current = false;
+            clearInterval(interval);
+            clearEvents();
+        };
+    }, [waitTime, clearEvents]);
 
     return { addEvent, clearEvents };
 };

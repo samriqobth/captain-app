@@ -303,11 +303,11 @@ export function ScannedStrip({ title, aside, mono, testID }: { title: string; as
 
 export type MessageTone = 'danger' | 'warning' | 'calm';
 
-const MESSAGE_LOOK: Record<MessageTone, { fill: string; border: string; borderWidth: number; iconFill: string; iconColor: string; title: string }> = {
+const MESSAGE_LOOK = {
     danger: { fill: onCamera.dangerFill, border: onCamera.dangerBorder, borderWidth: 1.5, iconFill: onCamera.danger, iconColor: onCamera.onDanger, title: onCamera.dangerText },
     warning: { fill: onCamera.warningFill, border: onCamera.warningBorder, borderWidth: 1.5, iconFill: onCamera.warning, iconColor: onCamera.onWarning, title: onCamera.warning },
     calm: { fill: onCamera.calmFill, border: onCamera.quietBorder, borderWidth: 1, iconFill: onCamera.calmIcon, iconColor: onCamera.textSoft, title: onCamera.text },
-};
+} as const satisfies Record<MessageTone, { fill: string; border: string; borderWidth: number; iconFill: string; iconColor: string; title: string }>;
 
 export interface MessageLine {
     text: string;
@@ -409,7 +409,7 @@ export function PrimaryAction({ label, icon, onPress, loading, disabled, testID 
             ) : (
                 <>
                     {icon ? <ProofIcon name={icon} size={20} strokeWidth={icon === 'check' ? 3 : 2.6} color={ink} /> : null}
-                    <Body fontSize={18} lineHeight={23} fontWeight="800" tabular color={ink} numberOfLines={1}>
+                    <Body fontSize={18} lineHeight={23} fontWeight="800" tabular color="$onPrimary" numberOfLines={1}>
                         {label}
                     </Body>
                 </>

@@ -1,18 +1,18 @@
-import React, { useRef, useEffect, useCallback } from 'react';
+import React, { useRef, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import TrackingMarker from './TrackingMarker';
 import useSocketClusterClient from '../hooks/use-socket-cluster-client';
 import useEventBuffer from '../hooks/use-event-buffer';
+import { parseTrackingCoordinates } from './tracking-coordinates';
 
 const DriverMarker = ({ driver, onPositionChange, onHeadingChange, onMovement, ...props }) => {
     const markerRef = useRef();
-    const listenerRef = useRef();
     const handleEvent = useCallback((data) => {
-        console.log('Incoming data:', data);
-        const movementData = { data };
+        let movementData = { data };
 
-        if (data.location && data.location.coordinates) {
-            const [latitude, longitude] = data.location.coordinates;
+        const position = parseTrackingCoordinates(data?.location?.coordinates);
+        if (position) {
+            const { latitude, longitude } = position;
             if (markerRef.current) {
                 markerRef.current.move(latitude, longitude);
             }
@@ -24,12 +24,12 @@ const DriverMarker = ({ driver, onPositionChange, onHeadingChange, onMovement, .
             movementData = { ...movementData, coordinates: { latitude, longitude } };
         }
 
-        if (typeof data.heading === 'number') {
+        if (typeof data?.heading === 'number' && Number.isFinite(data.heading)) {
             if (markerRef.current) {
                 markerRef.current.rotate(data.heading);
             }
 
-            if (typeof onPositionChange === 'function') {
+            if (typeof onHeadingChange === 'function') {
                 onHeadingChange(data.heading);
             }
 
@@ -39,28 +39,28 @@ const DriverMarker = ({ driver, onPositionChange, onHeadingChange, onMovement, .
         if (typeof onMovement === 'function') {
             onMovement(movementData);
         }
-    }, []);
+    }, [onPositionChange, onHeadingChange, onMovement]);
     const { listen } = useSocketClusterClient();
     const { addEvent, clearEvents } = useEventBuffer(handleEvent);
 
     useFocusEffect(
         useCallback(() => {
-            const trackDriverMovement = async () => {
-                const listener = await listen(`driver.${driver.id}`, (event) => addEvent(event));
-                if (listener) {
-                    listenerRef.current = listener;
-                }
-            };
-
-            trackDriverMovement();
+            let disposed = false;
+            let listener;
+            const stop = (subscription) => Promise.resolve(subscription?.stop()).catch(() => console.warn('Unable to stop tracking subscription'));
+            listen(`driver.${driver.id}`, (event) => {
+                if (!disposed) addEvent(event);
+            }).then((subscription) => {
+                if (disposed) stop(subscription);
+                else listener = subscription;
+            }).catch(() => console.warn('Unable to subscribe to tracking events'));
 
             return () => {
-                if (listenerRef.current) {
-                    listenerRef.current.stop();
-                }
+                disposed = true;
+                stop(listener);
                 clearEvents();
             };
-        }, [listen, driver.id])
+        }, [listen, driver.id, addEvent, clearEvents])
     );
 
     return (

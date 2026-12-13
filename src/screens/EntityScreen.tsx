@@ -1,5 +1,5 @@
 import { useNavigation } from '@react-navigation/native';
-import { Image, Text, YStack, XStack, Separator, useTheme } from 'tamagui';
+import { Image, YStack, XStack, Separator, useTheme } from 'tamagui';
 import { titleize } from 'inflected';
 import { SectionHeader, SectionInfoLine } from '../components/Content';
 

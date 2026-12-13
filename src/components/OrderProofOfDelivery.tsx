@@ -1,11 +1,11 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import React, { useState, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { FlatList, Pressable, Modal } from 'react-native';
+import { Pressable, Modal } from 'react-native';
 import { SimpleGrid } from 'react-native-super-grid';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faTimes, faQrcode } from '@fortawesome/free-solid-svg-icons';
-import { Text, YStack, XStack, useTheme, Button } from 'tamagui';
+import { Text, YStack, useTheme, Button } from 'tamagui';
 import { format } from 'date-fns';
 import FastImage from 'react-native-fast-image';
 import useStorage from '../hooks/use-storage';

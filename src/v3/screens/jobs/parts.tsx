@@ -502,7 +502,7 @@ export function FootChip({ label, tone, icon, large }: { label: string; tone?: '
 
 /** The join between two marks: solid green behind the driver, dotted ahead. */
 export function Rail({ done, vertical, flex = 1 }: { done: boolean; vertical?: boolean; flex?: number }) {
-    const line = { borderColor: done ? '$success' : '$textMuted', borderStyle: done ? ('solid' as const) : ('dotted' as const) };
+    const line = { borderColor: done ? '$success' : '$textMuted', borderStyle: done ? 'solid' : 'dotted' } as const;
     return vertical ? (
         <YStack flex={flex} width={0} borderLeftWidth={2} marginVertical={4} {...line} />
     ) : (

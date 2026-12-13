@@ -1,10 +1,10 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView, Pressable, Keyboard, StyleSheet } from 'react-native';
-import { Spinner, Input, Stack, Text, YStack, useTheme, Button } from 'tamagui';
-import { toast, ToastPosition } from '@backpackapp-io/react-native-toast';
+import { Spinner, Text, YStack, useTheme, Button } from 'tamagui';
+import { toast } from '@backpackapp-io/react-native-toast';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
-import { faPaperPlane, faKey, faArrowRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { faPaperPlane, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { isValidPhoneNumber } from '../utils';
 import { navigatorConfig } from '../utils/navigator-config';
 import { useAuth } from '../contexts/AuthContext';

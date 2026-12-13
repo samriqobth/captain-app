@@ -54,12 +54,12 @@ export const onCamera = {
     calmIcon: '#17212F',
 } as const;
 
-const FRAME_TONE: Record<ScanFeedback, string> = {
+const FRAME_TONE = {
     idle: onCamera.text,
     accepted: onCamera.success,
     duplicate: onCamera.warning,
     unexpected: onCamera.danger,
-};
+} as const satisfies Record<ScanFeedback, string>;
 
 const CORNER = 44;
 const CORNER_STROKE = 5;

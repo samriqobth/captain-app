@@ -341,7 +341,7 @@ describe('SocketProvider', () => {
                 );
             });
             await ReactTestRenderer.act(async () => {
-                tree!.update(<SocketProvider config={{ hostname: 'socket.test' }} auth={auth} />);
+                tree!.update(<SocketProvider config={{ hostname: 'socket.test' }} auth={auth}>{null}</SocketProvider>);
             });
             const socket = mockSockets[0];
             await ReactTestRenderer.act(async () => {

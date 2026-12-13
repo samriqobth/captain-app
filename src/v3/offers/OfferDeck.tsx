@@ -63,6 +63,7 @@ import {
     summariseOffer,
     type OfferSummary,
 } from './offerModel';
+import { useShade } from '../ui/shade';
 
 /** How far the card must be dragged for letting go to answer. */
 const THRESHOLD = 110;
@@ -111,17 +112,19 @@ export interface OfferDeckProps {
 
 /** A floating chip's ground: nearly solid, so it reads over any map. */
 function useFloatSkin(dark: boolean, alpha = 'EB') {
+    const shade = useShade();
     const theme = useTheme();
     const page = theme.background?.val as string;
     return dark
-        ? { backgroundColor: /^#[0-9a-f]{6}$/i.test(page) ? `${page}${alpha}` : page }
+        ? { style: { backgroundColor: /^#[0-9a-f]{6}$/i.test(page) ? `${page}${alpha}` : page } }
         : {
-              backgroundColor: theme.surface?.val as string,
-              shadowColor: theme.shadowColor?.val as string,
-              shadowOpacity: 0.08,
+              style: { backgroundColor: theme.surface?.val as string },
+              shadowColor: '$shadowColor' as const,
+              shadowOpacity: shade(0.08, true),
               shadowRadius: 8,
               shadowOffset: { width: 0, height: 2 },
-              elevation: 2,
+              // Not `elevation`: on a Tamagui element that is a shorthand for a full-opacity shadow (see tokens.ts).
+              elevationAndroid: 1,
           };
 }
 
@@ -158,7 +161,9 @@ function Bolt({ size, color }: { size: number; color: string }) {
 
 /** A place's marker: the console's circle with a white border, P, D or the waypoint's number inside. */
 function PlaceMark({ point, size, color }: { point?: OrderPoint; size: number; color: string }) {
+    const shade = useShade();
     const { label, color: fill } = describeWaypoint(point?.role, point?.waypointNumber, color);
+    const theme = useTheme();
     return (
         <View
             style={{
@@ -170,8 +175,8 @@ function PlaceMark({ point, size, color }: { point?: OrderPoint; size: number; c
                 backgroundColor: fill,
                 alignItems: 'center',
                 justifyContent: 'center',
-                shadowColor: '#000000',
-                shadowOpacity: 0.45,
+                shadowColor: theme.shadowColor?.val as string,
+                shadowOpacity: shade(0.45),
                 shadowRadius: 4,
                 shadowOffset: { width: 0, height: 2 },
                 elevation: 4,
@@ -194,6 +199,7 @@ function roleLabel(point: OrderPoint | undefined, t: T): string {
 /* -- The deck. --------------------------------------------------------------- */
 
 export function OfferDeck({ mode, driverId, offers, reload, leadId, organizationName, onBack, title, onPutAway, onEmpty, onAccepted, emptyState }: OfferDeckProps) {
+    const shade = useShade();
     const { t } = useTranslation();
     const theme = useTheme();
     const insets = useSafeAreaInsets();
@@ -503,7 +509,7 @@ export function OfferDeck({ mode, driverId, offers, reload, leadId, organization
 
     const cardGround = dark ? (/^#[0-9a-f]{6}$/i.test(ground) ? `${ground}F7` : ground) : (theme.surface?.val as string);
     const plateGround = (dark ? theme.surface?.val : theme.background?.val) as string;
-    const cardShadow = { shadowColor: theme.shadowColor?.val as string, shadowOpacity: dark ? 0.55 : 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 12 }, elevation: 8 };
+    const cardShadow = { shadowColor: theme.shadowColor?.val as string, shadowOpacity: shade(dark ? 0.55 : 0.16, true), shadowRadius: 14, shadowOffset: { width: 0, height: 12 }, elevation: 8 };
 
     return (
         <View style={StyleSheet.absoluteFill} testID={ids.root}>
@@ -667,7 +673,7 @@ export function OfferDeck({ mode, driverId, offers, reload, leadId, organization
                                             backgroundColor: plateGround,
                                             borderColor: theme.border?.val as string,
                                             ...cardShadow,
-                                            shadowOpacity: dark ? 0.45 : 0.12,
+                                            shadowOpacity: shade(dark ? 0.45 : 0.12, true),
                                             shadowRadius: 10,
                                             shadowOffset: { width: 0, height: 8 },
                                             transform: [
@@ -1251,7 +1257,7 @@ function PinTag({ children, edge, ink }: { children: React.ReactNode; edge?: str
                 borderRadius: 13,
                 borderWidth: 1,
                 borderColor: edge ?? (theme.border?.val as string),
-                backgroundColor: skin.backgroundColor,
+                backgroundColor: skin.style.backgroundColor,
             }}
         >
             {typeof children === 'string' ? (

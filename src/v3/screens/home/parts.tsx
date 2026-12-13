@@ -17,6 +17,7 @@ import { CARD_RADIUS } from '../../onboarding/AuthScaffold';
 import { formatClock } from '../../format';
 import type { DutyState } from '../../shell';
 import type { HomeWaypoint } from './homeModel';
+import { useShade } from '../../ui/shade';
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 
@@ -168,18 +169,20 @@ export function StatRow({ stats, size, testID }: { stats: Stat[]; size?: number;
  * over a pale map has no edge.
  */
 export function useChipSkin(dark?: boolean) {
+    const shade = useShade();
     const theme = useTheme();
     const page = theme.background?.val as string;
     return dark
         ? // 88% of the page colour; a brand override that is not a six-digit hex is used as it is.
-          { backgroundColor: /^#[0-9a-f]{6}$/i.test(page) ? `${page}E0` : page }
+          { style: { backgroundColor: /^#[0-9a-f]{6}$/i.test(page) ? `${page}E0` : page } }
         : {
-              backgroundColor: theme.surface?.val as string,
-              shadowColor: theme.shadowColor?.val as string,
-              shadowOpacity: 0.08,
+              backgroundColor: '$surface' as const,
+              shadowColor: '$shadowColor' as const,
+              shadowOpacity: shade(0.08, true),
               shadowRadius: 8,
               shadowOffset: { width: 0, height: 2 },
-              elevation: 2,
+              // Not `elevation`: Tamagui reads that as a shorthand for a full-opacity shadow (see tokens.ts).
+              elevationAndroid: 1,
           };
 }
 

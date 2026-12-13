@@ -1,8 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { StyleSheet, Dimensions } from 'react-native';
-import MapView, { Marker } from 'react-native-maps';
-import { Spinner, Button, Text, XStack, YStack, useTheme } from 'tamagui';
-import { Place, Point } from '@fleetbase/sdk';
+import MapView from 'react-native-maps';
+import { Spinner, Button, XStack, YStack, useTheme } from 'tamagui';
+import { Point } from '@fleetbase/sdk';
 import { useNavigation } from '@react-navigation/native';
 import { restoreFleetbasePlace, getCoordinates } from '../utils/location';
 import LocationMarker from '../components/LocationMarker';

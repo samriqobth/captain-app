@@ -102,12 +102,16 @@ function statusFamily(scheme: SchemeName) {
     return out;
 }
 
-function stopTypeFamily() {
-    const out: Record<string, string> = {};
-    for (const [key, hue] of Object.entries(stopTypeHues)) {
-        out[`stop${key[0].toUpperCase()}${key.slice(1)}`] = hue;
-        out[`stop${key[0].toUpperCase()}${key.slice(1)}Fill`] = withAlpha(hue, alpha.fill);
-        out[`stop${key[0].toUpperCase()}${key.slice(1)}Border`] = withAlpha(hue, alpha.stroke);
+type StopTypeToken = `stop${Capitalize<keyof typeof stopTypeHues>}${'' | 'Fill' | 'Border'}`;
+
+function stopTypeFamily(): Record<StopTypeToken, string> {
+    const out = {} as Record<StopTypeToken, string>;
+    for (const key of Object.keys(stopTypeHues) as (keyof typeof stopTypeHues)[]) {
+        const hue = stopTypeHues[key];
+        const prefix = `stop${key[0].toUpperCase()}${key.slice(1)}` as `stop${Capitalize<typeof key>}`;
+        out[prefix] = hue;
+        out[`${prefix}Fill`] = withAlpha(hue, alpha.fill);
+        out[`${prefix}Border`] = withAlpha(hue, alpha.stroke);
     }
     return out;
 }
@@ -134,8 +138,8 @@ function buildScheme(scheme: SchemeName) {
         surface: p.surface,
         surfaceRaised: p.surfaceRaised,
         border: p.border,
-        // Shadows must be near-black on light and pure black on dark, or cards
-        // float on light and disappear on dark.
+        // Near-black on light and pure black on dark. How strong a shadow is per scheme is its
+        // opacity, not this colour, which Tamagui makes opaque (see ui/shade.ts).
         shadowColor: p.isDark ? '#000000' : '#0C1524',
 
         // ── text ─────────────────────────────────────────────────────────────

@@ -1,3 +1,4 @@
+/// <reference lib="dom" />
 /**
  * Starts a hosted preview (see hosted.web.ts), before any other module of the app loads:
  * index.web.tsx imports this first.

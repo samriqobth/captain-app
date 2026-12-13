@@ -2,7 +2,7 @@ import React, { createContext, useContext, useReducer, useMemo, useEffect, useCa
 import { Platform } from 'react-native';
 import { EventRegister } from 'react-native-event-listeners';
 import { Driver } from '@fleetbase/sdk';
-import { later, isArray } from '../utils';
+import { later } from '../utils';
 import { navigatorConfig } from '../utils/navigator-config';
 import useStorage, { storage } from '../hooks/use-storage';
 import useFleetbase from '../hooks/use-fleetbase';
@@ -308,7 +308,6 @@ export const AuthProvider = ({ children }) => {
         try {
             loadOrganizationsPromiseRef.current = state.driver.listOrganizations();
             const organizations = await loadOrganizationsPromiseRef.current;
-            console.log('[loadOrganizations #organizations]', organizations);
             setOrganizations(organizations.map((n) => n.serialize()));
         } catch (err) {
             console.warn('Error trying to load driver organizations:', err);
@@ -325,8 +324,6 @@ export const AuthProvider = ({ children }) => {
 
             try {
                 const { driver } = await adapter.post(`drivers/${state.driver.id}/switch-organization`, { next: organization.id });
-                console.log('[switchOrganization #driver]', driver);
-                console.log('[switchOrganization #driver.token]', driver.token);
                 createDriverSession(driver);
             } catch (err) {
                 console.warn('Error trying to switch driver organization:', err);

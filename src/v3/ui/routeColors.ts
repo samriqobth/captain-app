@@ -9,7 +9,7 @@
  */
 
 /** The console's route palette, in the console's order: the index is part of the contract. */
-export const ROUTE_COLOR_PALETTE = ['#0EA5E9', '#8B5CF6', '#F59E0B', '#10B981', '#F97316', '#EC4899', '#06B6D4', '#EF4444', '#84CC16', '#6366F1'];
+export const ROUTE_COLOR_PALETTE = ['#0EA5E9', '#8B5CF6', '#F59E0B', '#10B981', '#F97316', '#EC4899', '#06B6D4', '#EF4444', '#84CC16', '#6366F1'] as const;
 
 export const WAYPOINT_COLORS = {
     pickup: '#22C55E',

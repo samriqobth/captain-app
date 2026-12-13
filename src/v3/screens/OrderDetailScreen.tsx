@@ -645,6 +645,7 @@ export function OrderDetailScreen({
 
     const isBooking = isBookingOrder(order);
     const contact = customerContactOf(order);
+    const contactPhone = contact?.phone;
     // Someone to reach at the drop-off, when the place has a number of its own: shown as that, never as the customer.
     const dropoffPerson = dropoffContactOf(order);
     const dropoffContact = dropoffPerson && dropoffPerson.phone !== contact?.phone ? dropoffPerson : undefined;
@@ -768,11 +769,11 @@ export function OrderDetailScreen({
     const saidOnAPlace = !!instructions && (placeNotes.some((notes) => notes.includes(instructions)) || points.some((p) => p.note?.trim() === instructions));
     const looseInstructions = instructions && !saidOnAPlace && instructions !== orderNotes ? instructions : undefined;
     if (looseInstructions && dropoffIndex >= 0) tripNotes[dropoffIndex] = [...(tripNotes[dropoffIndex] ?? []), looseInstructions];
-    const tripExtras: TripExtra[] = [
+    const tripExtras: TripExtra[] = ([
         // A delivery's scheduled time is with its dates; only a job's slot is said here.
         isBooking && schedule?.start ? { key: 'slot', label: t('orderDetail.booking.slot'), text: scheduleLabel(schedule), testID: 'order-schedule' } : undefined,
         looseInstructions && dropoffIndex < 0 ? { key: 'instructions', label: t('orderDetail.instructions'), text: looseInstructions, testID: 'order-instructions' } : undefined,
-    ].filter((extra): extra is TripExtra => !!extra);
+    ] satisfies (TripExtra | undefined)[]).filter((extra): extra is NonNullable<typeof extra> => extra !== undefined);
 
     /*
      * What the order will still ask for, from its own steps. On a flow whose
@@ -1175,7 +1176,6 @@ export function OrderDetailScreen({
                     overScrollMode="never"
                     keyboardShouldPersistTaps="handled"
                     onScroll={onSheetScroll}
-                    scrollEventThrottle={16}
                     contentContainerStyle={{ paddingHorizontal: GUTTER, paddingTop: 12, paddingBottom: footerSpace + space[4], gap: SHEET_GAP }}
                     testID="order-sheet"
                 >
@@ -1271,7 +1271,7 @@ export function OrderDetailScreen({
                             <ContactSection
                                 contact={contact}
                                 t={t}
-                                onCall={contact?.phone ? () => void openUrl(`tel:${contact.phone.replace(/\s+/g, '')}`).catch(() => undefined) : undefined}
+                                onCall={contactPhone ? () => void openUrl(`tel:${contactPhone.replace(/\s+/g, '')}`).catch(() => undefined) : undefined}
                                 onMessageCustomer={messageCustomer}
                                 onEmail={contact?.email ? () => void openUrl(`mailto:${contact.email}`).catch(() => undefined) : undefined}
                                 unread={threads.customer && onOpenChannel ? unreadCustomer : undefined}

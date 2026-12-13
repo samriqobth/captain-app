@@ -1,10 +1,10 @@
 import { useState, useRef, useCallback } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { Image, Text, YStack, XStack, Spinner, useTheme } from 'tamagui';
+import { YStack, useTheme } from 'tamagui';
 import { Order, Place } from '@fleetbase/sdk';
 import { titleize } from 'inflected';
 import { SectionHeader, SectionInfoLine } from '../components/Content';
-import { isNone, resizePhoto } from '../utils';
+import { resizePhoto } from '../utils';
 import { toast } from '../utils/toast';
 import { useTempStore } from '../contexts/TempStoreContext';
 import useDimensions from '../hooks/use-dimensions';

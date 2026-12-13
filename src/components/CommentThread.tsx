@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { Alert } from 'react-native';
-import { YStack, XStack, Text, Button, Spinner, TextArea, useTheme } from 'tamagui';
+import { YStack, XStack, Button, Spinner, TextArea, useTheme } from 'tamagui';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { faPaperPlane, faRotate } from '@fortawesome/free-solid-svg-icons';
 import useAppTheme from '../hooks/use-app-theme';
