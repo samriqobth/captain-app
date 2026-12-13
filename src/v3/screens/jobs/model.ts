@@ -269,11 +269,11 @@ export function pointTimes(waypoints: JobWaypoint[]): Map<string, PointTime> {
  * These are identity marks, not statuses — the tracking number is always
  * beside them — so they are fixed colours with white text on both themes.
  */
-const ORDER_TONES = ['#2E63D9', '#8A4B1F', '#1F7A6B', '#5B4BC4', '#9B2C5A', '#4A6072'];
+const ORDER_TONES = ['#2E63D9', '#8A4B1F', '#1F7A6B', '#5B4BC4', '#9B2C5A', '#4A6072'] as const;
 
 export interface OrderMark {
     letter: string;
-    tone: string;
+    tone: (typeof ORDER_TONES)[number];
 }
 
 export function orderMarks(orders: OrderRecord[]): Map<string, OrderMark> {

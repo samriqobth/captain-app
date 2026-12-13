@@ -43,7 +43,8 @@ const Marker = styled(YStack, {
 type Family = 'green' | 'sky' | 'emerald' | 'cyan' | 'violet' | 'slate' | 'gray' | 'red' | 'yellow' | 'indigo' | 'orange' | 'blue';
 
 /** Tailwind's shades, which the console's badge rules are written in: 100, 300, 600, 700, 800. */
-const SHADES: Record<Family, [string, string, string, string, string]> = {
+type HexColor = `#${string}`;
+const SHADES: Record<Family, [HexColor, HexColor, HexColor, HexColor, HexColor]> = {
     green: ['#DCFCE7', '#86EFAC', '#16A34A', '#15803D', '#166534'],
     sky: ['#E0F2FE', '#7DD3FC', '#0284C7', '#0369A1', '#075985'],
     emerald: ['#D1FAE5', '#6EE7B7', '#059669', '#047857', '#065F46'],
@@ -110,10 +111,10 @@ const TONE_FAMILY: Record<StatusTone, Family> = {
 };
 
 export interface StatusColors {
-    fill: string;
-    border: string;
-    text: string;
-    dot: string;
+    fill: HexColor;
+    border: HexColor;
+    text: HexColor;
+    dot: HexColor;
 }
 
 /** The colour family the console gives a status. */
@@ -182,7 +183,7 @@ export function StatusPill({ status, label, t, size = 'md', onPress, accessibili
             accessibilityLabel={accessibilityLabel ?? `Status: ${text}`}
         >
             <Marker shape={d.shape} backgroundColor={colors.dot} />
-            <Micro color={colors.text as any} fontWeight="700" numberOfLines={1}>
+            <Micro color={colors.text} fontWeight="700" numberOfLines={1}>
                 {text}
             </Micro>
         </XStack>

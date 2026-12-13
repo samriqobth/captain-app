@@ -96,8 +96,8 @@ function VoiceBubble({ attachment, mine, t }: { attachment: ChatAttachment; mine
     const position = isCurrent ? state.position : 0;
     const progress = duration > 0 ? Math.min(1, position / duration) : 0;
 
-    const played = (mine ? theme.onPrimary?.val : theme.primary?.val) as string;
-    const rest = (mine ? theme.onPrimary?.val : theme.textMuted?.val) as string;
+    const played = mine ? '$onPrimary' : '$primary';
+    const rest = mine ? '$onPrimary' : '$textMuted';
 
     if (failed || !url) {
         // This device cannot decode it. Say so, and leave a way to hear it anyway.

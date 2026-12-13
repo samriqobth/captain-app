@@ -13,6 +13,7 @@ export interface CapturedPhoto {
 
 interface CameraCaptureScreenProps {
     onDone?: (photos: CapturedPhoto[]) => void;
+    appearance?: 'legacy' | 'waypoint';
 }
 
 // Enough to read a label or a defect; a full-size camera frame is several MB of base64.

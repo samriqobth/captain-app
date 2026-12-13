@@ -172,10 +172,10 @@ export function useChipSkin(dark?: boolean) {
     const page = theme.background?.val as string;
     return dark
         ? // 88% of the page colour; a brand override that is not a six-digit hex is used as it is.
-          { backgroundColor: /^#[0-9a-f]{6}$/i.test(page) ? `${page}E0` : page }
+          { style: { backgroundColor: /^#[0-9a-f]{6}$/i.test(page) ? `${page}E0` : page } }
         : {
-              backgroundColor: theme.surface?.val as string,
-              shadowColor: theme.shadowColor?.val as string,
+              backgroundColor: '$surface' as const,
+              shadowColor: '$shadowColor' as const,
               shadowOpacity: 0.08,
               shadowRadius: 8,
               shadowOffset: { width: 0, height: 2 },

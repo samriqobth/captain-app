@@ -20,7 +20,7 @@ type T = (key: string, options?: Record<string, unknown>) => string;
 const TILE_INK = '#0A0F17';
 const TONES = { camera: '#9DBBFF', photos: '#7BE0A8', location: '#F5B341' } as const;
 
-function Tile({ icon, tone, label, onPress, testID }: { icon: ChatGlyph; tone: string; label: string; onPress: () => void; testID: string }) {
+function Tile({ icon, tone, label, onPress, testID }: { icon: ChatGlyph; tone: (typeof TONES)[keyof typeof TONES]; label: string; onPress: () => void; testID: string }) {
     return (
         <YStack
             flex={1}

@@ -346,7 +346,7 @@ export function UnitRow({
 
 /** A paper drawn small: a light page with a coloured first line, in the paper's standing; a dashed outline for one not on file. */
 export function PaperThumb({ accent, missing }: { accent?: string; missing?: boolean }) {
-    const line = useColor('textMuted');
+    const line = '$textMuted';
     if (missing) return <YStack width={44} height={56} borderRadius={8} borderWidth={2} borderStyle="dashed" borderColor="$border" flexShrink={0} testID="paper-thumb-missing" />;
     return (
         <YStack width={44} height={56} borderRadius={8} backgroundColor="#E6EBF2" gap={4} paddingVertical={8} paddingHorizontal={6} flexShrink={0}>

@@ -191,7 +191,7 @@ function LargeButton({
             ) : (
                 <>
                     {icon ? <ProofIcon name={icon} size={20} strokeWidth={icon === 'check' ? 3 : icon === 'pencil' ? 2.2 : 2.6} color={ink} /> : null}
-                    <Body fontSize={18} lineHeight={23} fontWeight="800" color={ink} numberOfLines={1}>
+                    <Body fontSize={18} lineHeight={23} fontWeight="800" color={kind === 'primary' ? '$onPrimary' : kind === 'off' ? '$textMuted' : '$textPrimary'} numberOfLines={1}>
                         {label}
                     </Body>
                 </>

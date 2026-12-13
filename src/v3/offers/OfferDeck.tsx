@@ -114,10 +114,10 @@ function useFloatSkin(dark: boolean, alpha = 'EB') {
     const theme = useTheme();
     const page = theme.background?.val as string;
     return dark
-        ? { backgroundColor: /^#[0-9a-f]{6}$/i.test(page) ? `${page}${alpha}` : page }
+        ? { style: { backgroundColor: /^#[0-9a-f]{6}$/i.test(page) ? `${page}${alpha}` : page } }
         : {
-              backgroundColor: theme.surface?.val as string,
-              shadowColor: theme.shadowColor?.val as string,
+              style: { backgroundColor: theme.surface?.val as string },
+              shadowColor: '$shadowColor' as const,
               shadowOpacity: 0.08,
               shadowRadius: 8,
               shadowOffset: { width: 0, height: 2 },
@@ -1251,7 +1251,7 @@ function PinTag({ children, edge, ink }: { children: React.ReactNode; edge?: str
                 borderRadius: 13,
                 borderWidth: 1,
                 borderColor: edge ?? (theme.border?.val as string),
-                backgroundColor: skin.backgroundColor,
+                backgroundColor: skin.style.backgroundColor,
             }}
         >
             {typeof children === 'string' ? (
