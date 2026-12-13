@@ -5,6 +5,7 @@
     "author": "Fleetbase Pte Ltd <hello@fleetbase.io>",
     "description": "Order management, geolocation tracking and navigation for Fleetbase drivers.",
     "private": true,
+    "packageManager": "yarn@3.6.4",
     "scripts": {
         "eas-build-pre-install": "node scripts/prepare-eas.cjs",
         "android": "react-native run-android",
