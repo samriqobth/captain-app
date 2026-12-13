@@ -518,6 +518,7 @@
 					"-weak_framework",
 					AppIntents,
 				);
+				APP_IDENTIFIER = com.bthwani.captain.dev;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_IDENTIFIER)";
 				PRODUCT_NAME = NavigatorApp;
 				SWIFT_OBJC_BRIDGING_HEADER = "$(PROJECT_DIR)/NavigatorApp-Bridging-Header.h";
@@ -579,6 +580,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 3.0.0;
+				APP_IDENTIFIER = com.bthwani.captain.dev;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_IDENTIFIER).LiveActivity";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
