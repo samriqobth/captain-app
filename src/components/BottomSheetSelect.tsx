@@ -4,7 +4,9 @@ import BottomSheet, { BottomSheetView, BottomSheetFlatList, BottomSheetTextInput
 import { useTheme, Text, Button, YStack } from 'tamagui';
 import { Portal } from '@gorhom/portal';
 import { titleize as titleizeString } from 'inflected';
-import useAppTheme from '../hooks/use-app-theme';
+// Preserve raw numeric and object values at the selection boundary.
+const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
+const searchText = (value) => typeof value === 'string' || typeof value === 'number' ? String(value).toLowerCase() : '';
 
 const BottomSheetSelect = forwardRef(
     (
@@ -31,12 +33,21 @@ const BottomSheetSelect = forwardRef(
         ref
     ) => {
         const theme = useTheme();
-        const { isDarkMode } = useAppTheme();
         const [selected, setSelected] = useState(value);
         const [searchTerm, setSearchTerm] = useState('');
         const bottomSheetRef = useRef(null);
         const searchInputRef = useRef(null);
         const snapPoints = useMemo(() => [snapTo], [snapTo]);
+
+        const openBottomSheet = useCallback(() => {
+            Keyboard.dismiss();
+            bottomSheetRef.current?.snapToPosition(snapTo);
+        }, [snapTo]);
+
+        const closeBottomSheet = useCallback(() => {
+            Keyboard.dismiss();
+            bottomSheetRef.current?.close();
+        }, []);
 
         // Expose bottomSheetRef to parent components
         useImperativeHandle(
@@ -57,24 +68,18 @@ const BottomSheetSelect = forwardRef(
                         return option.toLowerCase().includes(lowerSearch);
                     }
 
-                    const optionLabel = typeof optionLabel === 'string' ? option[optionLabel] : '';
-                    const optionValue = typeof optionValue === 'string' ? option[optionValue] : '';
-                    return optionValue.toLowerCase().includes(lowerSearch) || optionLabel.toLowerCase().includes(lowerSearch);
+                    if (!isObject(option)) {
+                        return searchText(option).includes(lowerSearch);
+                    }
+
+                    const label = typeof optionLabel === 'string' ? option[optionLabel] : option.label ?? option.name ?? option.title;
+                    const value = typeof optionValue === 'string' ? option[optionValue] : option.value ?? option.id ?? option.key;
+                    return searchText(value).includes(lowerSearch) || searchText(label).includes(lowerSearch);
                 }
 
                 return true;
             });
         }, [searchTerm, options, optionLabel, optionValue]);
-
-        const openBottomSheet = () => {
-            Keyboard.dismiss();
-            bottomSheetRef.current?.snapToPosition(snapTo);
-        };
-
-        const closeBottomSheet = () => {
-            Keyboard.dismiss();
-            bottomSheetRef.current?.close();
-        };
 
         const handleSelect = useCallback(
             (option) => {
@@ -89,7 +94,7 @@ const BottomSheetSelect = forwardRef(
                     onSelect(option);
                 }
             },
-            [setSelected]
+            [closeBottomSheet, onChange, onSelect]
         );
 
         const renderSelected = useCallback(() => {
@@ -103,7 +108,7 @@ const BottomSheetSelect = forwardRef(
             if (typeof optionLabel === 'string' && isObject(selected)) {
                 return selected[optionLabel];
             }
-        }, [selected]);
+        }, [selected, humanize, optionLabel]);
 
         const handleBottomSheetPositionChange = useCallback(
             (fromIndex, toIndex) => {
@@ -124,7 +129,8 @@ const BottomSheetSelect = forwardRef(
             [onBottomSheetPositionChanged, onBottomSheetOpened, onBottomSheetClosed]
         );
 
-        const RenderBottomSheet = () => {
+        // A new component type on each render would remount the sheet during search.
+        const renderBottomSheet = () => {
             return (
                 <BottomSheet
                     ref={bottomSheetRef}
@@ -172,7 +178,7 @@ const BottomSheetSelect = forwardRef(
                     >
                         <BottomSheetFlatList
                             data={filteredOptions}
-                            keyExtractor={(item, index) => index}
+                            keyExtractor={(_item, index) => String(index)}
                             renderItem={({ item, index }) => {
                                 if (typeof renderOption === 'function') {
                                     return renderOption({ item, index, handleSelect });
@@ -206,8 +212,6 @@ const BottomSheetSelect = forwardRef(
             );
         };
 
-        console.log('[BottomSheetSelect Rendered!]');
-
         return (
             <YStack>
                 {virtual === false && (
@@ -225,10 +229,10 @@ const BottomSheetSelect = forwardRef(
                 )}
 
                 {renderInPlace === true ? (
-                    <RenderBottomSheet />
+                    renderBottomSheet()
                 ) : (
                     <Portal hostName={portalHost}>
-                        <RenderBottomSheet />
+                        {renderBottomSheet()}
                     </Portal>
                 )}
             </YStack>
