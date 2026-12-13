@@ -1,3 +1,4 @@
+/* global __APP_VERSION__:readonly */
 /** react-native-device-info, from what a browser can say about itself. */
 const UNIQUE_ID_KEY = 'nv.device.id';
 

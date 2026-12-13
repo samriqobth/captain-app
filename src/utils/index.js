@@ -96,7 +96,7 @@ export function get(target, path, defaultValue = null) {
     }
 
     if (isFunction) {
-        return HelperUtil.getResolved(object, path);
+        return invokeAndGet(target, path, defaultValue);
     }
 }
 
@@ -201,7 +201,7 @@ export function defaults(object, defs) {
     return object;
 }
 
-export function restoreStorefrontInstance(data, type = null) {
+export function restoreStorefrontInstance(data, type = null, adapter = undefined) {
     // If serialized resource object
     if (isSerializedResource(data) && type) {
         return lookup('resource', type, data, adapter);
@@ -224,7 +224,7 @@ export function restoreStorefrontInstance(data, type = null) {
     return data;
 }
 
-export function restoreSdkInstance(data, type = null) {
+export function restoreSdkInstance(data, type = null, adapter = undefined) {
     // If serialized resource object
     if (isSerializedResource(data) && type) {
         return lookup('resource', type, data, adapter);
@@ -249,6 +249,7 @@ export function restoreSdkInstance(data, type = null) {
 
 export async function loadPersistedResource(request, options = {}) {
     const { persistKey = null, type = null, defaultValue = null, client = null } = options;
+    const adapter = client?.getAdapter?.();
 
     try {
         if (persistKey) {
@@ -260,13 +261,14 @@ export async function loadPersistedResource(request, options = {}) {
                 console.log(`[loadPersistedResource] Found persisted data for key: ${persistKey}`);
 
                 // Use `restoreSdkInstance` to process the data
-                return restoreSdkInstance(dataPair[1], type) || defaultValue;
+                return restoreSdkInstance(dataPair[1], type, adapter) || defaultValue;
             }
         }
 
         // Fetch data from the request function if not found in storage
         console.log(`[loadPersistedResource] Fetching data from request for key: ${persistKey}`);
-        const fetchedData = await request(client ?? storefrontInstance);
+        if (!client) throw new Error('An explicit SDK client is required to load a resource');
+        const fetchedData = await request(client);
 
         // Optional: Save fetched data to storage for future use
         if (persistKey && fetchedData) {
@@ -277,7 +279,7 @@ export async function loadPersistedResource(request, options = {}) {
             }
         }
 
-        return restoreSdkInstance(fetchedData, type) || defaultValue;
+        return restoreSdkInstance(fetchedData, type, adapter) || defaultValue;
     } catch (error) {
         console.warn('[loadPersistedResource] Error loading resource:', error);
         return defaultValue; // Ensure a fallback value

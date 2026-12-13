@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* global Buffer:readonly */
 
 const fs = require('fs/promises');
 const path = require('path');

@@ -28,14 +28,25 @@ describe.each(markers)('%s marker', (_name, Marker, props) => {
             renderer = ReactTestRenderer.create(<Marker {...props} onPositionChange={onPositionChange} onHeadingChange={onHeadingChange} onMovement={onMovement} />);
         });
         try {
-            const data = { location: { coordinates: [15, 44] }, heading: 90 };
+            const data = { location: { type: 'Point', coordinates: [44.2, 15.25] }, heading: 90 };
             mockHandleEvent(data);
-            expect(onPositionChange).toHaveBeenCalledWith({ latitude: 15, longitude: 44 });
+            expect(onPositionChange).toHaveBeenCalledWith({ latitude: 15.25, longitude: 44.2 });
             expect(onHeadingChange).toHaveBeenCalledWith(90);
-            expect(onMovement).toHaveBeenCalledWith({ data, coordinates: { latitude: 15, longitude: 44 }, heading: 90 });
+            expect(onMovement).toHaveBeenCalledWith({ data, coordinates: { latitude: 15.25, longitude: 44.2 }, heading: 90 });
         } finally {
             await ReactTestRenderer.act(() => renderer.unmount());
         }
+    });
+    test('rejects invalid GeoJSON coordinates and keeps zero coordinates', async () => {
+        const onPositionChange = jest.fn();
+        let renderer;
+        await ReactTestRenderer.act(() => { renderer = ReactTestRenderer.create(<Marker {...props} onPositionChange={onPositionChange} />); });
+        try {
+            mockHandleEvent({location:{coordinates:[181,91]}});
+            expect(onPositionChange).not.toHaveBeenCalled();
+            mockHandleEvent({location:{coordinates:[0,0]}});
+            expect(onPositionChange).toHaveBeenCalledWith({latitude:0,longitude:0});
+        } finally { await ReactTestRenderer.act(() => renderer.unmount()); }
     });
     test('heading works without a position callback', async () => {
         const onHeadingChange = jest.fn();
