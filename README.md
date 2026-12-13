@@ -9,7 +9,6 @@
 
 <p align="center">
   <a href="https://github.com/fleetbase/navigator-app/actions/workflows/react-native-ci.yml"><img src="https://github.com/fleetbase/navigator-app/actions/workflows/react-native-ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/fleetbase/navigator-app/actions/workflows/store-release.yml"><img src="https://github.com/fleetbase/navigator-app/actions/workflows/store-release.yml/badge.svg" alt="Store release" /></a>
   <a href="https://github.com/fleetbase/navigator-app/releases"><img src="https://img.shields.io/github/v/release/fleetbase/navigator-app?sort=semver" alt="Latest release" /></a>
   <img src="https://img.shields.io/badge/React%20Native-0.86-61dafb?logo=react&logoColor=white" alt="React Native 0.86" />
   <img src="https://img.shields.io/badge/platforms-iOS%20%7C%20Android%20%7C%20Web-4b5563" alt="Platforms: iOS, Android, Web" />
@@ -40,7 +39,6 @@
 - [Background location](#background-location)
 - [Languages](#languages)
 - [Branding and customization](#branding-and-customization)
-- [Releasing](#releasing)
 - [Development](#development)
 - [Contributing](#contributing)
 - [License](#license)
@@ -220,15 +218,6 @@ Everything a client build owns sits in a `brand/` folder that this repository ne
 
 [docs/client-builds.md](docs/client-builds.md) covers setting up a client repository and upgrading it. To have it done for you, with store listings and submission handled, use [AppHelm](https://apphelm.fleetbase.io).
 
-## Releasing
-
-Merging a `release/vX.Y.Z` branch into `main` tags the version and publishes its GitHub release from [`RELEASE.md`](RELEASE.md). The tag then runs the [Store Release](.github/workflows/store-release.yml) workflow:
-
-- **iOS**: archived, signed and uploaded to TestFlight, then added to Internal Testers.
-- **Android**: built, signed and released on the Google Play internal track.
-
-Build numbers come from the stores, one past the highest already uploaded, so the project never needs editing for a release. Run the workflow by hand to rebuild a tag or to choose the platform, the TestFlight group or the Play track. Its header lists the secrets it needs.
-
 ## Development
 
 ```bash
@@ -249,7 +238,7 @@ yarn lint
 
 ## Contributing
 
-Issues and pull requests are welcome. For anything larger than a fix, open an issue or ask on [Discord](https://discord.gg/V7RVWRQ2Wm) first so we can agree on the approach. Pull requests run the tests, the web build and both native builds.
+Issues and pull requests are welcome. For anything larger than a fix, open an issue or ask on [Discord](https://discord.gg/V7RVWRQ2Wm) first so we can agree on the approach. Pull requests use the existing verification workflow; native development builds follow the central mobile procedure.
 
 ## License
 

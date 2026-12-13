@@ -6,13 +6,6 @@ Only the scripts and the text live in the repository. The images are made from t
 
 ## Getting the assets
 
-**From a release.** Every `v*` tag runs `.github/workflows/store-assets.yml`. It attaches two files to that tag's GitHub Release:
-
-- `navigator-store-assets-<version>.zip`
-- the contact sheet
-
-To make them for an existing tag, run the workflow by hand with that tag. Nothing is uploaded to App Store Connect or Play Console. A person checks the set and uploads it.
-
 **Locally.** You need Python 3 with Pillow (`pip install pillow`):
 
 ```bash
