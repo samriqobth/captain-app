@@ -105,10 +105,16 @@ const BottomSheetSelect = forwardRef(
                 return selected;
             }
 
+            if (typeof selected === 'number') {
+                const match = options.find((option) => isObject(option) && typeof optionValue === 'string' && option[optionValue] === selected);
+                const label = match && typeof optionLabel === 'string' ? match[optionLabel] : undefined;
+                return typeof label === 'string' || typeof label === 'number' ? label : String(selected);
+            }
+
             if (typeof optionLabel === 'string' && isObject(selected)) {
                 return selected[optionLabel];
             }
-        }, [selected, humanize, optionLabel]);
+        }, [selected, humanize, optionLabel, optionValue, options]);
 
         const handleBottomSheetPositionChange = useCallback(
             (fromIndex, toIndex) => {
@@ -216,7 +222,7 @@ const BottomSheetSelect = forwardRef(
             <YStack>
                 {virtual === false && (
                     <Button justifyContent='flex-start' textAlign='left' onPress={openBottomSheet} bg='$surface' borderWidth={1} borderColor='$borderColor' borderRadius='$5'>
-                        {selected ? (
+                        {selected !== null && selected !== undefined && selected !== '' ? (
                             <Button.Text color='$textPrimary' fontSize={15}>
                                 {renderSelected()}
                             </Button.Text>

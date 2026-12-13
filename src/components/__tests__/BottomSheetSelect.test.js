@@ -75,6 +75,16 @@ describe('legacy bottom-sheet selection', () => {
         expect(onSelect).toHaveBeenCalledWith(17);
     });
 
+    it('shows the selected label for a zero-valued option without changing the value', () => {
+        const onChange = jest.fn();
+        const options = [{ key: 0, label: 'Zero' }];
+        mount({ options, optionValue: 'key', optionLabel: 'label', onChange });
+        ReactTestRenderer.act(() => list().renderItem({ item: options[0], index: 0 }).props.onPress());
+        expect(onChange).toHaveBeenCalledWith(0);
+        const trigger = tree.root.findAllByType(require('tamagui').Button)[0];
+        expect(trigger.props.children.props.children).toBe('Zero');
+    });
+
     it('supports strings and name-based custom option search', () => {
         const participant = { id: 'p-1', name: 'Amina' };
         mount({ options: ['Pending', participant], renderOption: () => null });
